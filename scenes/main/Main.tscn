@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/Core/Game/GameRoot.cs" id="1_root"]
+[ext_resource type="PackedScene" path="res://scenes/levels/TestMap.tscn" id="2_map"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/CameraRig.tscn" id="4_rig"]
+[ext_resource type="Script" path="res://src/Gameplay/Characters/PlayerController.cs" id="5_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugOverlay.tscn" id="6_dbg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.32, 0.48, 0.72, 1)
+sky_horizon_color = Color(0.68, 0.72, 0.78, 1)
+ground_horizon_color = Color(0.68, 0.72, 0.78, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="PauseStyle"]
+bg_color = Color(0.06, 0.07, 0.1, 0.92)
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Main" type="Node" node_paths=PackedStringArray("PauseMenu", "ResumeButton", "QuitButton")]
+script = ExtResource("1_root")
+PauseMenu = NodePath("PauseLayer/PauseMenu")
+ResumeButton = NodePath("PauseLayer/PauseMenu/Center/Panel/VBox/Resume")
+QuitButton = NodePath("PauseLayer/PauseMenu/Center/Panel/VBox/Quit")
+
+[node name="World" type="Node3D" parent="."]
+process_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World"]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="TestMap" parent="World" instance=ExtResource("2_map")]
+
+[node name="Player" parent="World" instance=ExtResource("3_player")]
+position = Vector3(0, 0.05, 2)
+
+[node name="CameraRig" parent="World" node_paths=PackedStringArray("Target") instance=ExtResource("4_rig")]
+Target = NodePath("../Player")
+
+[node name="PlayerController" type="Node" parent="World" node_paths=PackedStringArray("Pawn", "Camera")]
+script = ExtResource("5_ctrl")
+Pawn = NodePath("../Player")
+Camera = NodePath("../CameraRig")
+
+[node name="DebugOverlay" parent="." node_paths=PackedStringArray("Watch") instance=ExtResource("6_dbg")]
+Watch = NodePath("../World/Player")
+
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="PauseMenu" type="Control" parent="PauseLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="PauseLayer/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Center" type="CenterContainer" parent="PauseLayer/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseLayer/PauseMenu/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("PauseStyle")
+
+[node name="VBox" type="VBoxContainer" parent="PauseLayer/PauseMenu/Center/Panel"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="PauseLayer/PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="PauseLayer/PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Quit")
+theme_override_font_sizes/font_size = 24
+text = "Resume"
+
+[node name="Quit" type="Button" parent="PauseLayer/PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Resume")
+theme_override_font_sizes/font_size = 24
+text = "Quit to Desktop"

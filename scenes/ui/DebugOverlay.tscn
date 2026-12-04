@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/Core/Debug/DebugOverlay.cs" id="1_dbg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0, 0, 0, 0.55)
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DebugOverlay" type="CanvasLayer" node_paths=PackedStringArray("Text")]
+layer = 5
+script = ExtResource("1_dbg")
+Text = NodePath("Margin/Panel/Label")
+
+[node name="Margin" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+
+[node name="Panel" type="PanelContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="Label" type="Label" parent="Margin/Panel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "..."

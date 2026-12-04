@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/Gameplay/Cameras/CameraRig.cs" id="1_rig"]
+[ext_resource type="Resource" path="res://resources/settings/third_person_camera.tres" id="2_cam"]
+
+[node name="CameraRig" type="Node3D"]
+script = ExtResource("1_rig")
+Settings = ExtResource("2_cam")
+
+[node name="Yaw" type="Node3D" parent="."]
+
+[node name="Pitch" type="Node3D" parent="Yaw"]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Yaw/Pitch"]
+collision_mask = 1
+spring_length = 3.2
+margin = 0.05
+
+[node name="Camera3D" type="Camera3D" parent="Yaw/Pitch/SpringArm3D"]
+current = true
+fov = 70.0
+near = 0.05
+far = 2000.0

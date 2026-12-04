@@ -1,0 +1,49 @@
+# Milestone 0 – Foundation & On-Foot Feel: Playtest Guide
+
+## Open the project
+1. Pull the `preview` branch.
+2. Open Godot 4.7.2 **.NET**, then **Import** and select `project.godot`.
+3. Press **Build** (hammer icon, top right) once, then **Play** (F5).
+
+## Controls
+| Action | DualSense / any gamepad | Keyboard & mouse |
+|---|---|---|
+| Move | Left stick (light tilt = walk, full = run) | WASD |
+| Look | Right stick | Mouse |
+| Sprint | **L3** click (toggle, cancels when you let go of the stick) | Hold Shift |
+| Walk | – (use light stick tilt) | Hold Alt |
+| Pause menu | Options | Esc |
+| Debug panel | Create | F1 |
+
+The game switches between gamepad and keyboard automatically, whichever you touch last.
+
+## Test areas (from spawn)
+- **Ahead:** Speed lane with posts every 10 m.
+- **Front-right:** Slopes 10°–50° (walkable up to 46°).
+- **Front-left:** Ledges 10–50 cm (steps up to 35 cm), a 15 cm curb and a flight of stairs.
+- **Behind:** A narrow corridor and low tunnel to test the camera against walls.
+- **Back-right:** Pillar field.
+- **Left:** Size references (sedan, doorway, 2-storey building).
+
+## Things to feel out and report back
+1. **Speeds:** walk 1.7, run 4.6, sprint 7.2 m/s. Too slow, too fast?
+2. **Weight:** how quickly you start and stop. Floaty, snappy, too heavy?
+3. **Turning:** does the character turn too fast or too slowly?
+4. **Camera:** distance, height, over-the-shoulder offset, look speed, stick feel.
+5. **Sprint on L3 toggle:** does this feel right, or do you prefer holding a button (e.g. Cross or R1)?
+6. **Sprint camera:** it pulls back slightly and widens the field of view. Keep it, make it stronger or weaker, or remove it?
+
+## Tweaking values yourself (no code)
+While the game runs: in the editor, open the **Remote** tab of the scene tree, or edit the files directly:
+- `resources/settings/officer_movement.tres`: speeds, acceleration, turning, step height
+- `resources/settings/third_person_camera.tres`: distance, shoulder offset, FOV, look speed, invert
+
+Hover over any value in the Inspector for an explanation. If you find numbers you like, tell me and I'll make them the defaults.
+
+## Automated checks run before handoff
+Run headless in Godot 4.7.2 .NET on Linux:
+- Run/walk/sprint reach exactly the configured speeds and stop cleanly.
+- Ledges up to 30 cm are climbed and 40/50 cm block; stairs climbed to the top.
+- 30° slope walkable, 50° slope not.
+- Gamepad: L3 toggles sprint, which cancels when the stick is released; right stick turns the camera.
+- The camera pulls in when a wall is behind it.
