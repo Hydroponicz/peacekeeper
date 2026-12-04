@@ -22,6 +22,9 @@ Fun · Player freedom · Immersion · Optimization · Smart code
 - Controller-friendly dev console; **every feature ships with the debug commands it needs**
   (see [DEV_CONSOLE.md](DEV_CONSOLE.md)).
 
+- On-foot feel (producer-approved, M0): walk 1.7 / run 4.0 / sprint 7.2 m/s, crisp direction changes,
+  2x gravity, 35 cm step-up, 46° slope limit; over-the-shoulder camera that never clips.
+
 ## Ideas (not designed yet)
 - Different police roles and ranks.
 - Reputation / honor system ("good cop / bad cop").
@@ -34,8 +37,8 @@ Fun · Player freedom · Immersion · Optimization · Smart code
 ## Roadmap
 | # | Milestone | Playtest goal | Status |
 |---|---|---|---|
-| 0 | Foundation & on-foot feel | Walk / run / sprint + orbit camera on a gray-box map, any gamepad | In progress |
-| 1 | Gunplay feel | Aiming, shooting, hit reactions on targets | Planned |
+| 0 | Foundation & on-foot feel | Walk / run / sprint + orbit camera on a gray-box map, any gamepad, dev console | **Done** (verified 2026-12-04) |
+| 1 | Gunplay feel | Aiming, shooting, hit reactions on targets | Design discussion |
 | 2 | Driving feel | One car, weighty handling, enter/exit | Planned |
 | 3 | Vehicle damage | Deformation, detachable parts, glass | Planned |
 | 4+ | First police gameplay loop | Designed together after the feel is right | — |
