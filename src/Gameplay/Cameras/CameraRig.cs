@@ -36,6 +36,9 @@ public partial class CameraRig : Node3D
     public float CurrentDistance => _collisionDistance;
     /// <summary>0 = normal framing, 1 = fully aimed framing.</summary>
     public float AimBlend => _aimBlend;
+    /// <summary>+1 right shoulder, -1 left (blends through 0 while swapping).</summary>
+    public float ShoulderSide => _shoulderSide;
+
     public bool TargetIsAiming => Target is CharacterMotor { IsAiming: true };
 
     /// <summary>
@@ -81,6 +84,7 @@ public partial class CameraRig : Node3D
     private float _fov;
     private float _aimBlend;
     private float _shoulder;
+    private float _shoulderSide = 1f; // +1 right shoulder, -1 left
     private float _pivotHeight;
     private Vector2 _recoil;          // (pitch, yaw) radians, springs back
     private float _recoilSharpness = 10f;
@@ -201,6 +205,8 @@ public partial class CameraRig : Node3D
 
         float stepLag = Target is CharacterMotor m ? m.StepSmoothingOffset : 0f;
         _pivotHeight = Mathf.Lerp(s.PivotHeight, s.AimPivotHeight, _aimBlend);
+        if (Target is CharacterMotor { Cover: { } cover })
+            _pivotHeight -= s.CrouchPivotDrop * cover.CrouchAmount;
         Vector3 anchor = Target.GetGlobalTransformInterpolated().Origin + Vector3.Up * (_pivotHeight - stepLag);
         float t = 1f - Mathf.Exp(-s.FollowSharpness * dt);
         GlobalPosition = GlobalPosition.Lerp(anchor, t);
@@ -214,7 +220,20 @@ public partial class CameraRig : Node3D
         float baseFov = Mathf.Lerp(_fov, sprinting ? s.SprintFov : s.Fov, t);
         _distance = baseDistance;
         _fov = baseFov;
-        _shoulder = Mathf.Lerp(s.ShoulderOffset, s.AimShoulderOffset, _aimBlend);
+        // Shoulder side: right by default; in cover, the side the character faces along the wall / leans.
+        float wantSide = _shoulderSide >= 0f ? 1f : -1f;
+        if (!s.CoverShoulderSwap)
+            wantSide = 1f;
+        else if (Target is CharacterMotor { Cover.ShoulderHint: Vector3 hint })
+        {
+            float d = hint.Dot(YawBasis.X);
+            if (Mathf.Abs(d) > 0.25f)
+                wantSide = Mathf.Sign(d);
+        }
+        else
+            wantSide = 1f;
+        _shoulderSide = Mathf.Lerp(_shoulderSide, wantSide, 1f - Mathf.Exp(-s.ShoulderSwapSharpness * dt));
+        _shoulder = Mathf.Lerp(s.ShoulderOffset, s.AimShoulderOffset, _aimBlend) * _shoulderSide;
         _camera.Fov = Mathf.Lerp(baseFov, s.AimFov, _aimBlend);
     }
 

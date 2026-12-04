@@ -112,7 +112,8 @@ public partial class WeaponHandler : Node
         _cooldown = Mathf.Max(0f, _cooldown - dt);
         _fireBuffer = Mathf.Max(0f, _fireBuffer - dt);
         if (intent.FirePressed)
-            _fireBuffer = _cooldown + 0.12f; // a press while the gun is still cycling fires as soon as it's ready
+            // A press while the gun is still cycling (or while leaning/popping out of cover) fires as soon as it's ready.
+            _fireBuffer = _cooldown + 0.12f + (Character.Cover?.InCover == true ? 0.35f : 0f);
 
         HandleSelection(intent);
         UpdatePhase(dt);
@@ -202,6 +203,9 @@ public partial class WeaponHandler : Node
 
     private void HandleFire(WeaponState s, in CharacterIntent intent)
     {
+        if (Character!.Cover?.BlocksFire == true)
+            return; // still behind the wall: the shot waits (buffered) until we're out
+
         bool wantsShot = s.Definition.Mode == FireMode.FullAuto ? (intent.FireHeld || _fireBuffer > 0f) : _fireBuffer > 0f;
         if (!wantsShot || _cooldown > 0f)
             return;
@@ -225,7 +229,8 @@ public partial class WeaponHandler : Node
     }
 
     /// <summary>Point shots come from: centre of the chest at shoulder height (never inside walls).</summary>
-    public Vector3 FireOrigin => Character!.GlobalPosition + Vector3.Up * 1.45f;
+    public Vector3 FireOrigin => Character!.GlobalPosition + Vector3.Up * (Character.Cover?.FireHeight(ChestHeight) ?? ChestHeight);
+    private const float ChestHeight = 1.45f;
 
     private void FireShot(WeaponDefinition def, Vector3 aimTarget)
     {

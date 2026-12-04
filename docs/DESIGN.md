@@ -31,6 +31,10 @@ Fun · Player freedom · Immersion · Optimization · Smart code
   - Light aim assist (slowdown plus a small snap on aim), adjustable and can be turned off.
   - First weapons: service pistol and patrol carbine.
   - Placeholder guns, arms and sounds are generated in code until real assets arrive.
+- Cover (producer chose the **hybrid**, in playtest):
+  - The cover button snaps you into a wall; low cover = crouch, high cover = stand.
+  - The stick slides you along the wall; leaning out at edges and popping up over low cover happen automatically when you aim/fire.
+  - Push away from the wall or press the button again to leave.
 
 ## Ideas (not designed yet)
 - Different police roles and ranks.
@@ -38,7 +42,8 @@ Fun · Player freedom · Immersion · Optimization · Smart code
 
 ## Open questions
 - City style/size.
-- Cover system: snap-to-cover button vs automatic contextual cover. Comes after the shooting feel is approved.
+- Cover details still to decide after playtesting the hybrid: blind fire, cover-to-cover moves, corner wrapping,
+  manual shoulder swap.
 - Bullet time: comes later as part of skills/abilities. An experimental toggle can come once the base gunplay feel is set.
 - DualSense adaptive triggers: research spike after M1 approval (needs the producer's hardware to verify).
 - Consequences for "rogue" behaviour.

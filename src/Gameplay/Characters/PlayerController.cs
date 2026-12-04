@@ -54,7 +54,8 @@ public partial class PlayerController : Node
     private readonly ActionButton _prev = new(InputActions.WeaponPrev);
     private readonly ActionButton _slot1 = new(InputActions.WeaponSlot1);
     private readonly ActionButton _slot2 = new(InputActions.WeaponSlot2);
-    private ActionButton[] Buttons => _buttons ??= [_fire, _aim, _reload, _holster, _next, _prev, _slot1, _slot2];
+    private readonly ActionButton _cover = new(InputActions.Cover);
+    private ActionButton[] Buttons => _buttons ??= [_fire, _aim, _reload, _holster, _next, _prev, _slot1, _slot2, _cover];
     private ActionButton[]? _buttons;
 
     /// <summary>Live trigger readout for the debug overlay.</summary>
@@ -91,6 +92,13 @@ public partial class PlayerController : Node
         if (what == NotificationApplicationFocusOut)
             foreach (var b in Buttons)
                 b.Reset();
+    }
+
+    public override void _Process(double delta)
+    {
+        // Gun hand follows the camera shoulder so the weapon is never hidden behind the body.
+        if (Weapons?.Visual is { } visual && Camera is not null)
+            visual.SetLeftHanded(Camera.ShoulderSide < 0f);
     }
 
     private void OnShotFired(ShotEvent shot)
@@ -138,6 +146,9 @@ public partial class PlayerController : Node
         bool fireHeld = armed && _fire.Held;
         bool firePressed = _fire.ConsumePressed() && armed;
         bool reload = _reload.ConsumePressed();
+        bool coverPressed = _cover.ConsumePressed();
+        if (coverPressed)
+            _sprintLatched = false;
         bool holster = _holster.ConsumePressed();
         int cycle = _next.ConsumePressed() ? 1 : 0;
         if (_prev.ConsumePressed()) cycle -= 1;
@@ -173,6 +184,8 @@ public partial class PlayerController : Node
             CycleWeapon = cycle,
             SelectSlot = slot,
             Holster = holster,
+            CoverPressed = coverPressed,
+            ViewForward = Camera is not null ? -Camera.YawBasis.Z : Pawn.Facing,
         };
     }
 
@@ -284,6 +297,7 @@ public partial class PlayerController : Node
     private void TeleportTo(Vector3 position, float yaw)
     {
         if (Pawn is null) return;
+        Pawn.Cover?.Exit();
         Pawn.GlobalPosition = position;
         Pawn.Velocity = Vector3.Zero;
         Pawn.Rotation = new Vector3(0f, yaw, 0f);

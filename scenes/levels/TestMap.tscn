@@ -1131,6 +1131,129 @@ position = Vector3(61.35, 0.9, 14.1)
 position = Vector3(64, 0.3, 15)
 
 
+[node name="CoverTitle" type="Label3D" parent="."]
+position = Vector3(101, 3.2, -11)
+billboard = 1
+pixel_size = 0.004
+text = "COVER YARD  (Circle / Q)"
+font_size = 72
+outline_size = 18
+
+
+[node name="Cover_LowWall" type="CSGBox3D" parent="."]
+position = Vector3(90, 0.5, -16)
+use_collision = true
+size = Vector3(4, 1, 0.4)
+material = ExtResource("2_wall")
+
+
+[node name="Cover_LowWall_Label" type="Label3D" parent="."]
+position = Vector3(90, 1.6, -15.6)
+billboard = 1
+pixel_size = 0.004
+text = "low wall 1.0 m"
+font_size = 56
+outline_size = 18
+
+
+[node name="Cover_HighWall" type="CSGBox3D" parent="."]
+position = Vector3(98, 1.25, -16)
+use_collision = true
+size = Vector3(3, 2.5, 0.4)
+material = ExtResource("2_wall")
+
+
+[node name="Cover_HighWall_Label" type="Label3D" parent="."]
+position = Vector3(98, 2.9, -15.6)
+billboard = 1
+pixel_size = 0.004
+text = "high wall 2.5 m"
+font_size = 56
+outline_size = 18
+
+
+[node name="Cover_LongLowWall" type="CSGBox3D" parent="."]
+position = Vector3(108, 0.5, -16)
+use_collision = true
+size = Vector3(7, 1, 0.4)
+material = ExtResource("2_wall")
+
+
+[node name="Cover_Pillar" type="CSGBox3D" parent="."]
+position = Vector3(94, 1.5, -24)
+use_collision = true
+size = Vector3(0.8, 3, 0.8)
+material = ExtResource("2_wall")
+
+
+[node name="Cover_Pillar_Label" type="Label3D" parent="."]
+position = Vector3(94, 3.4, -24)
+billboard = 1
+pixel_size = 0.004
+text = "pillar"
+font_size = 56
+outline_size = 18
+
+
+[node name="Cover_CarBody" type="CSGBox3D" parent="."]
+position = Vector3(104, 0.45, -25)
+use_collision = true
+size = Vector3(4.5, 0.9, 1.85)
+material = ExtResource("4_blue")
+
+
+[node name="Cover_CarCabin" type="CSGBox3D" parent="."]
+position = Vector3(104.2, 1.175, -25)
+use_collision = true
+size = Vector3(2.2, 0.55, 1.6)
+material = ExtResource("4_blue")
+
+
+[node name="Cover_Car_Label" type="Label3D" parent="."]
+position = Vector3(104, 2.2, -25)
+billboard = 1
+pixel_size = 0.004
+text = "car: low cover (crouch, pop up over the roof)"
+font_size = 56
+outline_size = 18
+
+
+[node name="Cover_Crate" type="CSGBox3D" parent="."]
+position = Vector3(112, 0.6, -24)
+use_collision = true
+size = Vector3(1.2, 1.2, 1.2)
+material = ExtResource("3_accent")
+
+
+[node name="CoverTargets" type="Node3D" parent="."]
+
+
+[node name="CT_1" parent="CoverTargets" instance=ExtResource("5_target")]
+position = Vector3(88, 0, -46)
+
+
+[node name="CT_2" parent="CoverTargets" instance=ExtResource("5_target")]
+position = Vector3(95, 0, -50)
+
+
+[node name="CT_3" parent="CoverTargets" instance=ExtResource("5_target")]
+position = Vector3(101, 0, -44)
+
+
+[node name="CT_4" parent="CoverTargets" instance=ExtResource("5_target")]
+position = Vector3(107, 0, -52)
+
+
+[node name="CT_5" parent="CoverTargets" instance=ExtResource("5_target")]
+position = Vector3(113, 0, -47)
+
+
+[node name="CT_Mover" parent="CoverTargets" instance=ExtResource("5_target")]
+position = Vector3(100, 0, -56)
+MoveAmplitude = 4.0
+MovePeriod = 5.0
+
+
 [node name="Teleports" type="Node3D" parent="."]
 
 
@@ -1192,3 +1315,8 @@ rotation = Vector3(0, 0, 0)
 [node name="props" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
 position = Vector3(61, 0.05, 2)
 rotation = Vector3(0, 3.14159, 0)
+
+
+[node name="cover" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(101, 0.05, -9)
+rotation = Vector3(0, 0, 0)

@@ -52,7 +52,8 @@ Tab autocompletes, ↑/↓ recalls history, mouse click runs/toggles a row, mous
 | `player.save` / `camera.save` | **Save your tuned values to the settings file** (when running from the editor) |
 
 Milestone 1 adds `weapon.*`, `pistol.*`, `carbine.*`, `aim_assist.*`, `range.*`, `props.*`,
-`input.rumble_enabled` / `input.rumble_scale` and the `range` / `props` teleports. See
+`input.rumble_enabled` / `input.rumble_scale`, `input.trigger_*`, `cover.*` and the `range` / `props` / `cover`
+teleports. See
 [M1_PLAYTEST.md](milestones/M1_PLAYTEST.md#dev-console-commands-new-in-m1).
 
 Engine messages, warnings and errors also appear in the console output.

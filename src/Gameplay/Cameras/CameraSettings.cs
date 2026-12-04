@@ -26,6 +26,13 @@ public partial class CameraSettings : Resource
     /// <summary>How fast the camera blends into/out of aim framing.</summary>
     [Export(PropertyHint.Range, "1,40,0.5")] public float AimBlendSharpness { get; set; } = 14f;
 
+    [ExportGroup("Cover")]
+    /// <summary>In cover, move the camera to the shoulder on the side the character faces / leans.</summary>
+    [Export] public bool CoverShoulderSwap { get; set; } = true;
+    [Export(PropertyHint.Range, "1,30,0.5")] public float ShoulderSwapSharpness { get; set; } = 7f;
+    /// <summary>How far the camera drops when the character crouches behind low cover.</summary>
+    [Export(PropertyHint.Range, "0,1.2,0.01")] public float CrouchPivotDrop { get; set; } = 0.5f;
+
     [ExportGroup("Recoil & shake")]
     /// <summary>Multiplier on weapon recoil applied to the view.</summary>
     [Export(PropertyHint.Range, "0,3,0.05")] public float RecoilScale { get; set; } = 1f;

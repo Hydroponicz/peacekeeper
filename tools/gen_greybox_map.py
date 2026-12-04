@@ -143,6 +143,28 @@ for name, res, pos in props:
 position = {v3(*pos)}
 ''')
 
+# I: cover yard (east of the range; targets downrange toward -Z)
+label("CoverTitle", (101, 3.2, -11), "COVER YARD  (Circle / Q)", 72)
+box("Cover_LowWall", (90, 0.5, -16), (4, 1.0, 0.4), "wall")
+label("Cover_LowWall_Label", (90, 1.6, -15.6), "low wall 1.0 m", 56)
+box("Cover_HighWall", (98, 1.25, -16), (3, 2.5, 0.4), "wall")
+label("Cover_HighWall_Label", (98, 2.9, -15.6), "high wall 2.5 m", 56)
+box("Cover_LongLowWall", (108, 0.5, -16), (7, 1.0, 0.4), "wall")
+box("Cover_Pillar", (94, 1.5, -24), (0.8, 3, 0.8), "wall")
+label("Cover_Pillar_Label", (94, 3.4, -24), "pillar", 56)
+box("Cover_CarBody", (104, 0.45, -25), (4.5, 0.9, 1.85), "blue")
+box("Cover_CarCabin", (104.2, 1.175, -25), (2.2, 0.55, 1.6), "blue")
+label("Cover_Car_Label", (104, 2.2, -25), "car: low cover (crouch, pop up over the roof)", 56)
+box("Cover_Crate", (112, 0.6, -24), (1.2, 1.2, 1.2), "accent")
+nodes.append('''[node name="CoverTargets" type="Node3D" parent="."]
+''')
+for name, x, z, props in [("CT_1", 88, -46, ""), ("CT_2", 95, -50, ""), ("CT_3", 101, -44, ""),
+                          ("CT_4", 107, -52, ""), ("CT_5", 113, -47, ""), ("CT_Mover", 100, -56, "MoveAmplitude = 4.0\nMovePeriod = 5.0")]:
+    nodes.append(f'''[node name="{name}" parent="CoverTargets" instance=ExtResource("5_target")]
+position = Vector3({x}, 0, {z})
+{props}
+'''.replace("\\n", "\n"))
+
 # Teleport targets for the dev console "tp" command (yaw 0 faces -Z)
 nodes.append('''[node name="Teleports" type="Node3D" parent="."]
 ''')
@@ -150,7 +172,8 @@ for name, pos, yaw in [("spawn", (0, 0.05, 2), 0), ("speed_lane", (0, 0.05, -2),
                        ("ledges", (-19, 0.05, -3), 0), ("stairs", (-19, 0.05, -19), 0), ("stairs_top", (-19, 2.1, -27), 0),
                        ("corridor", (0, 0.05, 11), 3.14159), ("tunnel", (0, 0.05, 31), 3.14159),
                        ("pillars", (26, 0.05, 10), 3.14159), ("scale_refs", (-10, 0.05, 2), 1.5708),
-                       ("range", (62, 0.05, -12.5), 0), ("props", (61, 0.05, 2), 3.14159)]:
+                       ("range", (62, 0.05, -12.5), 0), ("props", (61, 0.05, 2), 3.14159),
+                       ("cover", (101, 0.05, -9), 0)]:
     nodes.append(f'''[node name="{name}" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
 position = {v3(*pos)}
 rotation = Vector3(0, {yaw}, 0)

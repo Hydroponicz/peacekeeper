@@ -13,6 +13,8 @@ Teleport with the dev console: `tp range` (firing range) or `tp props` (physics 
 | Holster / draw | D-pad down | H |
 | Pistol / carbine | – | 1 / 2 |
 
+| **Cover** (take / leave) | **Circle** (B on Xbox) | Q |
+
 You can't sprint while aiming. Firing from the hip turns the body to face the shot for a moment.
 
 ## What's in
@@ -38,6 +40,28 @@ You can't sprint while aiming. Firing from the hip turns the body to face the sh
   - Barrels and crates react to bullets.
   - Bottles shatter.
   - Cans get knocked over.
+
+## Cover (hybrid) — `tp cover`
+The cover yard (east of the range) has a low wall, a high wall, a longer low wall, a pillar, a car and a crate,
+with targets downrange.
+- **Take cover:** press Circle / Q near a wall (up to 2.5 m away, in the stick direction, or straight ahead if the
+  stick is idle). You slide straight in. Low cover (under about head height, cars included) = crouch; high cover = stand.
+- **Move:** the stick slides you along the wall. You stop at the edge. The character faces the way you last moved,
+  and the camera swaps to that shoulder (the gun swaps hands with it so it's never hidden behind the body).
+- **Shoot:**
+  - Hold L2 (or just fire) near an edge and you **lean out** automatically.
+  - On low cover away from an edge you **pop up** instead, and shots clear the top of the cover.
+  - The gun only fires once you're out: no shooting your own cover.
+  - Let go of L2 and you duck straight back.
+- **High cover, middle of the wall:** you stay hidden and can't shoot (no blind fire, see questions below).
+- **Leave:** push the stick away from the wall, or press Circle / Q again. Teleporting also leaves.
+
+### Cover things to feel out
+1. Does snapping in feel good? Distance (2.5 m), slide speed, and whether it picks the wall you meant.
+2. Leaving by pushing away: too easy / too hard to trigger by accident?
+3. Lean-out and pop-up speed; how far you lean.
+4. The automatic shoulder/hand swap: helpful, or would you rather swap shoulders yourself?
+5. Questions for you: blind fire from high cover? A button to slide from cover to cover? Wrapping around corners?
 
 ## Things to feel out and report back
 1. **Aiming:** zoom amount, how fast the aim blends in, look speed while aiming, and the shoulder framing.
@@ -72,6 +96,12 @@ or describe the feeling and I'll tune it.
 | `input.trigger_press` | How far R2/L2 must be pulled to fire/aim (default 0.35) |
 | `input.trigger_release` | How far R2 must come back before the next shot can fire (default 0.15) |
 | `input.triggers` | Print live trigger values; the debug panel (tap Create) also shows them |
+| `cover.status` | Print cover state (height, edges, exposure) |
+| `cover.debug` | Draw cover probes: green hit, red miss, blue wall normal |
+| `cover.exit` | Leave cover |
+| `cover.*` | Every cover setting (snap distance, slide speed, lean distance/speed, pop time, high-cover height...), plus `reset` / `print` / `save` |
+| `camera.cover_shoulder_swap` | Turn the automatic cover shoulder swap on/off |
+| `camera.crouch_pivot_drop` | How far the camera drops when crouched |
 | `time.scale 0.25` | Slow motion: handy for watching recoil and tracers |
 
 ## Measured in automated tests
@@ -86,3 +116,8 @@ or describe the feeling and I'll tune it.
 | Console open | Blocks firing |
 | Can hit by pistol | Knocked ~3 m (capped so light props don't fly off) |
 | Camera clipping, normal and aimed | 0 bad frames |
+| Analog R2, slow/noisy/resting squeezes | Exactly 1 shot per squeeze; fast pulls never dropped |
+| Cover: snap, crouch, stop at edge | Against the wall, stops 13 cm before the end |
+| Cover: lean out / pop up and shoot | Hits targets; releasing aim ducks back |
+| Cover: high wall middle | Never fires into the wall, no delayed shot |
+| Cover: car | Crouch, pop up, shot clears the 1.45 m roof and hits |

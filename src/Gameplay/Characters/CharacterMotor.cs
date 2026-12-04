@@ -1,4 +1,5 @@
 using Godot;
+using Peacekeeper.Gameplay.Cover;
 
 namespace Peacekeeper.Gameplay.Characters;
 
@@ -23,6 +24,11 @@ public partial class CharacterMotor : CharacterBody3D
 
     /// <summary>Visual root (mesh/skeleton). Offset briefly after step-ups so stairs look smooth.</summary>
     [Export] public Node3D? Visual { get; set; }
+
+    /// <summary>Optional cover ability; while in cover it owns horizontal movement and facing.</summary>
+    [Export] public CoverHandler? Cover { get; set; }
+
+    public float BodyRadius => _bodyRadius;
 
     /// <summary>Set by a controller before this body's physics step.</summary>
     public CharacterIntent Intent { get; set; }
@@ -88,6 +94,8 @@ public partial class CharacterMotor : CharacterBody3D
             _timeSinceGrounded += dt;
         bool grounded = _timeSinceGrounded <= GroundGraceTime && Velocity.Y <= 0.5f;
 
+        Cover?.Tick(intent, dt);
+
         // --- Pick gait and target speed ---
         Gait gait;
         float targetSpeed;
@@ -131,6 +139,13 @@ public partial class CharacterMotor : CharacterBody3D
             ? SteerGrounded(horizontal, moveDir, targetSpeed, gait, dt)
             : horizontal.MoveToward(desired, s.Acceleration * s.AirControl * dt);
 
+        float? forcedYaw = null;
+        if (Cover is { InCover: true })
+        {
+            horizontal = Cover.ComputeVelocity(intent, dt, out forcedYaw);
+            gait = horizontal.Length() > 0.1f ? Gait.Walk : Gait.Idle;
+        }
+
         // --- Vertical ---
         float vertical = velocity.Y;
         if (!IsOnFloor())
@@ -141,8 +156,15 @@ public partial class CharacterMotor : CharacterBody3D
             TryStepUp(horizontal * dt);
         MoveAndSlide();
 
-        // --- Facing: aim direction while aiming/firing, else movement direction ---
-        if (intent.FaceAim)
+        // --- Facing: cover, then aim direction while aiming/firing, else movement direction ---
+        if (forcedYaw is float coverYaw)
+        {
+            float turnRate = Mathf.DegToRad(s.TurnSpeed);
+            float yaw = Rotation.Y;
+            float diff = Mathf.Wrap(coverYaw - yaw, -Mathf.Pi, Mathf.Pi);
+            Rotation = new Vector3(0f, yaw + Mathf.Clamp(diff, -turnRate * dt, turnRate * dt), 0f);
+        }
+        else if (intent.FaceAim)
         {
             float turnRate = Mathf.DegToRad(s.AimTurnSpeed);
             float yaw = Rotation.Y;

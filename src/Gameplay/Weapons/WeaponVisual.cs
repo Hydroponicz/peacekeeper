@@ -115,6 +115,14 @@ public partial class WeaponVisual : Node3D
             _hipAimTimer = Mathf.Max(_hipAimTimer, 0.05f);
     }
 
+    /// <summary>Hold the gun in the left hand (mirrors the whole placeholder rig), e.g. on the left camera shoulder.</summary>
+    public void SetLeftHanded(bool left)
+    {
+        float x = left ? -1f : 1f;
+        if (!Mathf.IsEqualApprox(Scale.X, x))
+            Scale = new Vector3(x, 1f, 1f);
+    }
+
     public void OnFired()
     {
         _kick = Mathf.Min(_kick + (_def?.VisualKick ?? 1f), 2.5f);

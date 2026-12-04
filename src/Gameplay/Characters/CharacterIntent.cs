@@ -47,4 +47,12 @@ public struct CharacterIntent
     public int SelectSlot;
 
     public bool Holster;
+
+    // ---- Cover ------------------------------------------------------------------
+
+    /// <summary>Cover button pressed since the last tick (enter / leave cover).</summary>
+    public bool CoverPressed;
+
+    /// <summary>Flat world direction the view is looking (finds cover when the stick is idle).</summary>
+    public Vector3 ViewForward;
 }

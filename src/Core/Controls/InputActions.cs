@@ -27,6 +27,7 @@ public static class InputActions
     public static readonly StringName Aim = "aim";
     public static readonly StringName Fire = "fire";
     public static readonly StringName Reload = "reload";
+    public static readonly StringName Cover = "cover";
     public static readonly StringName WeaponNext = "weapon_next";
     public static readonly StringName WeaponPrev = "weapon_prev";
     public static readonly StringName WeaponHolster = "weapon_holster";
