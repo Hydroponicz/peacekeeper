@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Linq;
 using Godot;
 using Peacekeeper.Core.Controls;
+using Peacekeeper.Core.Debug;
 using Peacekeeper.Core.DevTools;
 using Peacekeeper.Gameplay.Cameras;
 using Peacekeeper.Gameplay.Weapons;
@@ -43,10 +44,21 @@ public partial class PlayerController : Node
 
     private bool _sprintLatched;
     private float _faceAimTimer;
-    // Edge-triggered inputs latched from events so quick taps between physics ticks are never lost.
-    private bool _firePressed, _reloadPressed, _holsterPressed;
-    private int _cycle;
-    private int _slot = -1;
+    // Every button goes through ActionButton: one event-driven press per physical press, with
+    // hysteresis on analog triggers (no double shots, no chatter, no missed taps between ticks).
+    private readonly ActionButton _fire = new(InputActions.Fire, 0.35f, 0.15f);
+    private readonly ActionButton _aim = new(InputActions.Aim, 0.35f, 0.15f);
+    private readonly ActionButton _reload = new(InputActions.Reload);
+    private readonly ActionButton _holster = new(InputActions.WeaponHolster);
+    private readonly ActionButton _next = new(InputActions.WeaponNext);
+    private readonly ActionButton _prev = new(InputActions.WeaponPrev);
+    private readonly ActionButton _slot1 = new(InputActions.WeaponSlot1);
+    private readonly ActionButton _slot2 = new(InputActions.WeaponSlot2);
+    private ActionButton[] Buttons => _buttons ??= [_fire, _aim, _reload, _holster, _next, _prev, _slot1, _slot2];
+    private ActionButton[]? _buttons;
+
+    /// <summary>Live trigger readout for the debug overlay.</summary>
+    private string TriggerDebugLine() => $"Triggers  R2 {_fire.Value:0.00}{(_fire.Held ? " ●" : "")}  L2 {_aim.Value:0.00}{(_aim.Held ? " ●" : "")}";
     private readonly Godot.Collections.Array<Rid> _aimExclude = new();
 
     /// <summary>Nodes in this group become teleport targets for the "tp" command.</summary>
@@ -57,23 +69,28 @@ public partial class PlayerController : Node
         // Gather intent before bodies run their physics step.
         ProcessPhysicsPriority = -100;
         RegisterDevCommands();
+        DebugOverlay.Providers.Add(TriggerDebugLine);
         if (Pawn is not null)
             _aimExclude.Add(Pawn.GetRid());
         if (Weapons is not null)
             Weapons.ShotFired += OnShotFired;
     }
 
-    public override void _UnhandledInput(InputEvent @event)
+    public override void _Input(InputEvent @event)
     {
-        if (InputGate.GameplayBlocked || GetTree().Paused)
-            return;
-        if (@event.IsActionPressed(InputActions.Fire)) _firePressed = true;
-        if (@event.IsActionPressed(InputActions.Reload)) _reloadPressed = true;
-        if (@event.IsActionPressed(InputActions.WeaponHolster)) _holsterPressed = true;
-        if (@event.IsActionPressed(InputActions.WeaponNext)) _cycle = 1;
-        if (@event.IsActionPressed(InputActions.WeaponPrev)) _cycle = -1;
-        if (@event.IsActionPressed(InputActions.WeaponSlot1)) _slot = 0;
-        if (@event.IsActionPressed(InputActions.WeaponSlot2)) _slot = 1;
+        // _Input (not _UnhandledInput) so held state stays correct even while the console/menu
+        // eats events; presses are only recorded while gameplay input is allowed.
+        bool allowPress = !InputGate.GameplayBlocked && !GetTree().Paused;
+        foreach (var b in Buttons)
+            b.Feed(@event, allowPress);
+    }
+
+    public override void _Notification(int what)
+    {
+        // Releases that happen while the window is unfocused never arrive.
+        if (what == NotificationApplicationFocusOut)
+            foreach (var b in Buttons)
+                b.Reset();
     }
 
     private void OnShotFired(ShotEvent shot)
@@ -92,6 +109,7 @@ public partial class PlayerController : Node
     public override void _ExitTree()
     {
         DevConsole.UnregisterOwner(this);
+        DebugOverlay.Providers.Remove(TriggerDebugLine);
         if (Weapons is not null)
             Weapons.ShotFired -= OnShotFired;
     }
@@ -116,14 +134,14 @@ public partial class PlayerController : Node
 
         bool gamepad = InputDeviceTracker.Instance?.IsUsingGamepad ?? false;
         bool armed = Weapons?.Current is not null;
-        bool aim = armed && Input.IsActionPressed(InputActions.Aim);
-        bool fireHeld = armed && Input.IsActionPressed(InputActions.Fire);
-        // Edges: event-latched (never miss a quick tap) OR polled (covers programmatic/other input paths).
-        bool firePressed = armed && (_firePressed || Input.IsActionJustPressed(InputActions.Fire));
-        _reloadPressed |= Input.IsActionJustPressed(InputActions.Reload);
-        _holsterPressed |= Input.IsActionJustPressed(InputActions.WeaponHolster);
-        if (_cycle == 0)
-            _cycle = Input.IsActionJustPressed(InputActions.WeaponNext) ? 1 : Input.IsActionJustPressed(InputActions.WeaponPrev) ? -1 : 0;
+        bool aim = armed && _aim.Held;
+        bool fireHeld = armed && _fire.Held;
+        bool firePressed = _fire.ConsumePressed() && armed;
+        bool reload = _reload.ConsumePressed();
+        bool holster = _holster.ConsumePressed();
+        int cycle = _next.ConsumePressed() ? 1 : 0;
+        if (_prev.ConsumePressed()) cycle -= 1;
+        int slot = _slot1.ConsumePressed() ? 0 : _slot2.ConsumePressed() ? 1 : -1;
 
         // Shooting or aiming always ends a sprint; the body turns to the crosshair.
         if (aim || fireHeld || firePressed)
@@ -151,19 +169,17 @@ public partial class PlayerController : Node
             AimTarget = aimTarget,
             FireHeld = fireHeld,
             FirePressed = firePressed,
-            Reload = _reloadPressed,
-            CycleWeapon = _cycle,
-            SelectSlot = _slot,
-            Holster = _holsterPressed,
+            Reload = reload,
+            CycleWeapon = cycle,
+            SelectSlot = slot,
+            Holster = holster,
         };
-        ClearEdges();
     }
 
     private void ClearEdges()
     {
-        _firePressed = _reloadPressed = _holsterPressed = false;
-        _cycle = 0;
-        _slot = -1;
+        foreach (var b in Buttons)
+            b.ClearPressed();
     }
 
     /// <summary>The world point under the crosshair (or far along the ray if nothing is hit).</summary>
@@ -248,6 +264,15 @@ public partial class PlayerController : Node
 
         DevConsole.Variable("player.move_deadzone", "Left stick deadzone for movement.", cat, DevVarKind.Float,
             () => MoveDeadzone, v => MoveDeadzone = v.AsSingle(), 0f, 0.5f, 0.01f, owner: this);
+
+        // Analog trigger feel (R2 fire / L2 aim): press point and the point it must drop below to re-arm.
+        DevConsole.Variable("input.trigger_press", "How far R2/L2 must be pulled to fire/aim (0-1).", "Input", DevVarKind.Float,
+            () => _fire.PressThreshold, v => { _fire.PressThreshold = _aim.PressThreshold = v.AsSingle(); }, 0.05f, 1f, 0.05f, owner: this);
+        DevConsole.Variable("input.trigger_release", "How far R2/L2 must come back before the next press counts (0-1).", "Input", DevVarKind.Float,
+            () => _fire.ReleaseThreshold, v => { _fire.ReleaseThreshold = _aim.ReleaseThreshold = v.AsSingle(); }, 0f, 0.95f, 0.05f, owner: this);
+        DevConsole.Command("input.triggers", "Print live trigger values and states.", "Input", _ =>
+            DevConsole.Log($"R2 fire {_fire.Value:0.00} {(_fire.Held ? "DOWN" : "up")} (press {_fire.PressThreshold:0.00} / release {_fire.ReleaseThreshold:0.00})   " +
+                             $"L2 aim {_aim.Value:0.00} {(_aim.Held ? "DOWN" : "up")}"), owner: this);
 
         if (Pawn is not null)
             DevResourceExposer.Expose("player", cat, Pawn.Settings, owner: this);

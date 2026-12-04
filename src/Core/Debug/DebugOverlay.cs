@@ -12,6 +12,9 @@ namespace Peacekeeper.Core.Debug;
 /// </summary>
 public partial class DebugOverlay : CanvasLayer
 {
+    /// <summary>Extra lines any system can add (register in _Ready, remove in _ExitTree).</summary>
+    public static readonly System.Collections.Generic.List<System.Func<string>> Providers = new();
+
     [Export] public CharacterMotor? Watch { get; set; }
     [Export] public Label? Text { get; set; }
     [Export(PropertyHint.Range, "1,60,1")] public float RefreshHz { get; set; } = 10f;
@@ -70,6 +73,9 @@ public partial class DebugOverlay : CanvasLayer
                    .Append(" '").Append(tracker.ActiveGamepadName).Append('\'');
             _sb.Append('\n');
         }
+
+        foreach (var line in Providers)
+            _sb.Append(line()).Append('\n');
 
         _sb.Append("\nTap F1/Create: this panel   Hold: dev console   Esc/Options: pause");
         Text.Text = _sb.ToString();

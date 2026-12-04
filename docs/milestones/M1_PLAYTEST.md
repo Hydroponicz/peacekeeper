@@ -69,6 +69,9 @@ or describe the feeling and I'll tune it.
 | `props.reset` | Put every prop (and broken bottle) back |
 | `props.wake` | Nudge all props |
 | `input.rumble_enabled`, `input.rumble_scale` | Controller vibration on/off and strength |
+| `input.trigger_press` | How far R2/L2 must be pulled to fire/aim (default 0.35) |
+| `input.trigger_release` | How far R2 must come back before the next shot can fire (default 0.15) |
+| `input.triggers` | Print live trigger values; the debug panel (tap Create) also shows them |
 | `time.scale 0.25` | Slow motion: handy for watching recoil and tracers |
 
 ## Measured in automated tests

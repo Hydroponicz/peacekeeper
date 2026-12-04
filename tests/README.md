@@ -11,6 +11,7 @@ Run from the project folder (Windows PowerShell; adjust the Godot path):
 & "C:\Godot\Godot_v4.7.2-stable_mono_win64_console.exe" --headless --path . --script res://tests/test_dev_console.gd
 & "C:\Godot\Godot_v4.7.2-stable_mono_win64_console.exe" --headless --path . --script res://tests/test_camera_clip.gd
 & "C:\Godot\Godot_v4.7.2-stable_mono_win64_console.exe" --headless --path . --script res://tests/test_combat.gd
+& "C:\Godot\Godot_v4.7.2-stable_mono_win64_console.exe" --headless --path . --script res://tests/test_trigger.gd
 ```
 
 Build the C# project first (Godot editor Build button, or `dotnet build`).
@@ -22,3 +23,4 @@ Build the C# project first (Godot editor Build button, or `dotnet build`).
 | `test_camera_clip.gd` | 360° camera sweeps at walls/tunnel/pillars: camera never inside geometry, view never blocked (normal and aimed) |
 | `test_combat.gd` | aim/fire/reload input, hits and headshots, targets drop and reset, fire rate, ammo, aim movement and facing, aim-assist snap, props react and reset, console blocks firing |
 | `test_dev_console.gd` | hold/tap Create, input blocking, L1/R1 categories, D-pad adjust, typed commands, teleport, reset, error capture, close |
+| `test_trigger.gd` | analog R2/L2 with realistic noise: one squeeze = one shot, resting near the fire point doesn't re-fire, fast pulls never dropped, aim doesn't flicker; D-pad switch/holster/redraw act once per press |

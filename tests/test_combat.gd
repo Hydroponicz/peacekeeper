@@ -9,6 +9,15 @@ var cam: Camera3D
 var console: Node
 var ok := true
 
+
+## Real input event (the player controller reads events, like a physical button press).
+func act(action: String, pressed: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = pressed
+	e.strength = 1.0 if pressed else 0.0
+	Input.parse_input_event(e)
+
 func frames(n: int) -> void:
 	for i in n: await physics_frame
 
@@ -47,9 +56,9 @@ func aim_error_deg(world_point: Vector3) -> float:
 	return rad_to_deg((-cam.global_basis.z).angle_to(world_point - cam.global_position))
 
 func fire_once() -> void:
-	Input.action_press("fire", 1.0)
+	act("fire", true)
 	await frames(2)
-	Input.action_release("fire")
+	act("fire", false)
 	await frames(6)
 
 func mag_from_status() -> int:
@@ -79,7 +88,7 @@ func _initialize() -> void:
 	await tp("range")
 	var popper: Node3D = main.get_node("World/TestMap/Range/Popper_15m")
 	var torso: Vector3 = popper.get_node("Pivot/AimPoint").global_position
-	Input.action_press("aim", 1.0)
+	act("aim", true)
 	await frames(30)
 	await aim_at(torso)
 	print("  aim error %.2f deg" % aim_error_deg(torso))
@@ -99,10 +108,10 @@ func _initialize() -> void:
 	await cmd("pistol.reset")
 	stats = await cmd("range.stats")
 	check(stats.contains("Headshots 1"), "headshot registered (%s)" % stats.strip_edges())
-	Input.action_release("aim")
+	act("aim", false)
 
 	print("[aim movement]")
-	Input.action_press("aim", 1.0)
+	act("aim", true)
 	Input.action_press("move_right", 1.0)
 	var top := 0.0
 	for i in 60:
@@ -113,7 +122,7 @@ func _initialize() -> void:
 	var cam_yaw := atan2(-(-cam.global_basis.z).x, -(-cam.global_basis.z).z)
 	var diff: float = abs(wrapf(player.rotation.y - cam_yaw, -PI, PI))
 	check(diff < deg_to_rad(12), "body faces aim direction while strafing (%.1f deg off)" % rad_to_deg(diff))
-	Input.action_release("aim")
+	act("aim", false)
 	await frames(20)
 
 	print("[carbine rate of fire + reload]")
@@ -122,16 +131,16 @@ func _initialize() -> void:
 	st = await cmd("weapon.status")
 	check(st.contains("Patrol Carbine: 30/30"), "switched to carbine (%s)" % st.strip_edges())
 	await aim_at(main.get_node("World/TestMap/Range_Backstop").global_position)
-	Input.action_press("fire", 1.0)
+	act("fire", true)
 	await secs(1.0)
-	Input.action_release("fire")
+	act("fire", false)
 	await frames(3)
 	var mag := await mag_from_status()
 	var shots := 30 - mag
 	check(shots >= 11 and shots <= 14, "~12.5 shots in 1 s at 750 RPM (got %d)" % shots)
-	Input.action_press("reload", 1.0)
+	act("reload", true)
 	await frames(2)
-	Input.action_release("reload")
+	act("reload", false)
 	await secs(1.0)
 	st = await cmd("weapon.status")
 	check(st.contains("Reloading"), "reloading in progress")
@@ -145,7 +154,7 @@ func _initialize() -> void:
 	await cmd("pistol.aim_spread 0")  # precision check, not accuracy
 	var can: RigidBody3D = main.get_node("World/TestMap/Props/Can2")
 	var can_pos := can.global_position
-	Input.action_press("aim", 1.0)
+	act("aim", true)
 	await frames(25)
 	await aim_at(can_pos)
 	await secs(0.5)
@@ -163,7 +172,7 @@ func _initialize() -> void:
 	await cmd("props.reset")
 	await frames(5)
 	check(bottle.visible and can.global_position.distance_to(can_pos) < 0.05, "props.reset restores them")
-	Input.action_release("aim")
+	act("aim", false)
 	await frames(20)
 
 	print("[aim assist snap (gamepad)]")
@@ -187,9 +196,9 @@ func _initialize() -> void:
 	print("[console blocks firing]")
 	var m0 := await mag_from_status()
 	console.call("SetOpen", true)
-	Input.action_press("fire", 1.0)
+	act("fire", true)
 	await frames(10)
-	Input.action_release("fire")
+	act("fire", false)
 	console.call("SetOpen", false)
 	check(await mag_from_status() == m0, "no shot fired while console open")
 

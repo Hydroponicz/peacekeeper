@@ -68,6 +68,7 @@ public partial class WeaponHandler : Node
     private AudioStream _reloadSound = null!;
     private int _current = -1;
     private int _pendingSlot = -1;
+    private int _lastDrawnSlot; // what the holster button re-draws
     private float _phaseTimer;
     private float _phaseDuration;
     private float _cooldown;
@@ -111,7 +112,7 @@ public partial class WeaponHandler : Node
         _cooldown = Mathf.Max(0f, _cooldown - dt);
         _fireBuffer = Mathf.Max(0f, _fireBuffer - dt);
         if (intent.FirePressed)
-            _fireBuffer = 0.12f; // a tap slightly before the gun is ready still fires
+            _fireBuffer = _cooldown + 0.12f; // a press while the gun is still cycling fires as soon as it's ready
 
         HandleSelection(intent);
         UpdatePhase(dt);
@@ -138,7 +139,7 @@ public partial class WeaponHandler : Node
 
         int want = -2; // -2 = no request
         if (intent.Holster)
-            want = Phase == WeaponPhase.Holstered ? Math.Max(0, _pendingSlot) : -1;
+            want = Phase == WeaponPhase.Holstered ? _lastDrawnSlot : -1;
         else if (intent.SelectSlot >= 0 && intent.SelectSlot < _weapons.Count)
             want = intent.SelectSlot;
         else if (intent.CycleWeapon != 0)
@@ -171,8 +172,8 @@ public partial class WeaponHandler : Node
         {
             _current = _pendingSlot;
             Phase = _current >= 0 ? WeaponPhase.Ready : WeaponPhase.Holstered;
-            if (_current < 0)
-                _pendingSlot = Math.Max(0, _pendingSlot); // remember for re-draw
+            if (_current >= 0)
+                _lastDrawnSlot = _current;
         }
         else
         {

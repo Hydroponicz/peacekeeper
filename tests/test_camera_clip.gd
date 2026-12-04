@@ -2,6 +2,15 @@ extends SceneTree
 ## Sweeps the camera around the character at tight spots and counts frames where the
 ## camera is inside geometry or a wall blocks the view of the character's head.
 
+
+## Real input event (the player controller reads events, like a physical button press).
+func act(action: String, pressed: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = pressed
+	e.strength = 1.0 if pressed else 0.0
+	Input.parse_input_event(e)
+
 func secs(t: float) -> void:
 	await create_timer(t, true, false, true).timeout
 
@@ -61,9 +70,9 @@ func _initialize() -> void:
 	var total_bad := 0
 	for aimed in [false, true]:
 		if aimed:
-			Input.action_press("aim", 1.0)
+			act("aim", true)
 		for spot in spots:
 			total_bad += await sweep(spot, spots[spot], player, cam, space, probe, aimed)
-	Input.action_release("aim")
+	act("aim", false)
 	print("RESULT: ", "PASS" if total_bad == 0 else "FAIL (%d bad frames)" % total_bad)
 	quit(0 if total_bad == 0 else 1)
