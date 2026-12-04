@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/Gameplay/Weapons/WeaponDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "pistol"
+DisplayName = "Service Pistol"
+Model = 0
+Mode = 0
+RoundsPerMinute = 450.0
+MagazineSize = 17
+StartingReserve = 68
+ReloadTime = 1.4
+EquipTime = 0.3
+Damage = 34.0
+HeadshotMultiplier = 2.5
+Range = 120.0
+Impulse = 4.0
+HipSpread = 3.0
+AimSpread = 0.35
+MovingSpread = 1.0
+BloomPerShot = 0.7
+MaxBloom = 3.0
+BloomRecovery = 9.0
+RecoilPitch = 2.2
+RecoilPitchRandom = 0.5
+RecoilYawRandom = 0.6
+RecoilPermanent = 0.2
+RecoilRecovery = 9.0
+ShakePerShot = 0.22
+VisualKick = 1.0
+RumbleWeak = 0.45
+RumbleStrong = 0.3
+RumbleDuration = 0.08
+SoundSeed = 11
+SoundDecay = 0.04
+SoundThumpHz = 120.0
+SoundBrightness = 0.65

@@ -54,15 +54,17 @@ public static class DevResourceExposer
                 () => resource.Get(name), v => resource.Set(name, v), min, max, step, owner);
         }
 
-        DevConsole.Command($"{prefix}.reset", $"Restore all {category} settings to their code defaults.", category, _ =>
+        DevConsole.Command($"{prefix}.reset", $"Restore {category} settings to the last saved values (or code defaults if never saved).", category, _ =>
         {
-            var defaults = new T();
+            Resource defaults = !string.IsNullOrEmpty(resource.ResourcePath)
+                ? ResourceLoader.Load(resource.ResourcePath, null, ResourceLoader.CacheMode.Ignore) ?? new T()
+                : new T();
             foreach (var prop in defaults.GetPropertyList())
             {
                 if ((prop["usage"].AsInt32() & UsageScriptVariable) != 0)
                     resource.Set(prop["name"].AsStringName(), defaults.Get(prop["name"].AsStringName()));
             }
-            DevConsole.Log($"{category} settings reset to defaults.");
+            DevConsole.Log($"{category} settings restored.");
         }, owner: owner);
 
         DevConsole.Command($"{prefix}.print", $"Print all {category} settings (copy them to send to the dev team).", category, _ =>

@@ -17,4 +17,34 @@ public struct CharacterIntent
 
     /// <summary>Force a walking pace (keyboard has no analog stick).</summary>
     public bool Walk;
+
+    // ---- Combat -----------------------------------------------------------------
+
+    /// <summary>Deliberate aiming (L2): tighter accuracy, slower movement, body faces <see cref="AimYaw"/>.</summary>
+    public bool Aim;
+
+    /// <summary>Face <see cref="AimYaw"/> instead of the movement direction (aiming or hip-firing).</summary>
+    public bool FaceAim;
+
+    /// <summary>World-space yaw (radians) to face while <see cref="FaceAim"/>.</summary>
+    public float AimYaw;
+
+    /// <summary>World-space point the character is trying to hit.</summary>
+    public Vector3 AimTarget;
+
+    /// <summary>Trigger held this tick (automatic fire).</summary>
+    public bool FireHeld;
+
+    /// <summary>Trigger pulled since the last tick (semi-automatic fire).</summary>
+    public bool FirePressed;
+
+    public bool Reload;
+
+    /// <summary>-1 previous weapon, +1 next, 0 none.</summary>
+    public int CycleWeapon;
+
+    /// <summary>Weapon slot to equip directly, or -1.</summary>
+    public int SelectSlot;
+
+    public bool Holster;
 }

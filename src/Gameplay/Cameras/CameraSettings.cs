@@ -16,6 +16,21 @@ public partial class CameraSettings : Resource
     [Export(PropertyHint.Range, "40,100,0.5")] public float Fov { get; set; } = 70f;
     [Export(PropertyHint.Range, "40,110,0.5")] public float SprintFov { get; set; } = 74f;
 
+    [ExportGroup("Aiming (L2)")]
+    [Export(PropertyHint.Range, "0.5,5,0.05")] public float AimDistance { get; set; } = 1.7f;
+    [Export(PropertyHint.Range, "-1,1.5,0.01")] public float AimShoulderOffset { get; set; } = 0.65f;
+    [Export(PropertyHint.Range, "0.5,2.5,0.01")] public float AimPivotHeight { get; set; } = 1.6f;
+    [Export(PropertyHint.Range, "20,100,0.5")] public float AimFov { get; set; } = 52f;
+    /// <summary>Look speed multiplier while aiming (precision).</summary>
+    [Export(PropertyHint.Range, "0.1,1.5,0.01")] public float AimLookSpeedScale { get; set; } = 0.55f;
+    /// <summary>How fast the camera blends into/out of aim framing.</summary>
+    [Export(PropertyHint.Range, "1,40,0.5")] public float AimBlendSharpness { get; set; } = 14f;
+
+    [ExportGroup("Recoil & shake")]
+    /// <summary>Multiplier on weapon recoil applied to the view.</summary>
+    [Export(PropertyHint.Range, "0,3,0.05")] public float RecoilScale { get; set; } = 1f;
+    [Export(PropertyHint.Range, "0,3,0.05")] public float ShakeScale { get; set; } = 1f;
+
     [ExportGroup("Smoothing")]
     /// <summary>How tightly the camera follows the character (higher = snappier).</summary>
     [Export(PropertyHint.Range, "1,60,0.5")] public float FollowSharpness { get; set; } = 16f;

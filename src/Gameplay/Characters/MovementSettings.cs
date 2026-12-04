@@ -36,6 +36,12 @@ public partial class MovementSettings : Resource
     [Export(PropertyHint.Range, "60,1440,10")] public float TurnSpeed { get; set; } = 1080f;
     [Export(PropertyHint.Range, "60,1440,10")] public float SprintTurnSpeed { get; set; } = 540f;
 
+    [ExportGroup("Aiming")]
+    /// <summary>Top speed while aiming down sights (L2).</summary>
+    [Export(PropertyHint.Range, "0.5,5,0.05")] public float AimMoveSpeed { get; set; } = 2.4f;
+    /// <summary>How fast the body turns to face the aim direction.</summary>
+    [Export(PropertyHint.Range, "180,3600,10")] public float AimTurnSpeed { get; set; } = 1800f;
+
     [ExportGroup("Physics")]
     [Export(PropertyHint.Range, "0.1,4,0.05")] public float GravityScale { get; set; } = 2.0f;
     [Export(PropertyHint.Range, "10,80,1")] public float MaxSlopeDegrees { get; set; } = 46f;

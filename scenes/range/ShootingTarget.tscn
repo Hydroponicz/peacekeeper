@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/Gameplay/Combat/ShootingTarget.cs" id="1_target"]
+
+[sub_resource type="BoxShape3D" id="Shape_torso"]
+size = Vector3(0.46, 0.62, 0.04)
+
+[sub_resource type="BoxShape3D" id="Shape_head"]
+size = Vector3(0.22, 0.24, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="Mat_board"]
+albedo_color = Color(0.86, 0.82, 0.68, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_zone"]
+albedo_color = Color(0.55, 0.15, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_stand"]
+albedo_color = Color(0.25, 0.25, 0.27, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_torso"]
+size = Vector3(0.46, 0.62, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_head"]
+size = Vector3(0.22, 0.24, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_zone"]
+size = Vector3(0.18, 0.24, 0.044)
+
+[sub_resource type="BoxMesh" id="Mesh_post"]
+size = Vector3(0.06, 0.5, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_base"]
+size = Vector3(0.5, 0.04, 0.4)
+
+[node name="ShootingTarget" type="Node3D"]
+script = ExtResource("1_target")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("Mesh_base")
+surface_material_override/0 = SubResource("Mat_stand")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.25, 0)
+mesh = SubResource("Mesh_post")
+surface_material_override/0 = SubResource("Mat_stand")
+
+[node name="Pivot" type="Node3D" parent="."]
+position = Vector3(0, 0.5, 0)
+
+[node name="Board" type="AnimatableBody3D" parent="Pivot"]
+collision_layer = 16
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Torso" type="CollisionShape3D" parent="Pivot/Board"]
+position = Vector3(0, 0.42, 0)
+shape = SubResource("Shape_torso")
+
+[node name="Head" type="CollisionShape3D" parent="Pivot/Board"]
+position = Vector3(0, 0.88, 0)
+shape = SubResource("Shape_head")
+
+[node name="TorsoMesh" type="MeshInstance3D" parent="Pivot/Board"]
+position = Vector3(0, 0.42, 0)
+mesh = SubResource("Mesh_torso")
+surface_material_override/0 = SubResource("Mat_board")
+
+[node name="ZoneMesh" type="MeshInstance3D" parent="Pivot/Board"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("Mesh_zone")
+surface_material_override/0 = SubResource("Mat_zone")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="Pivot/Board"]
+position = Vector3(0, 0.88, 0)
+mesh = SubResource("Mesh_head")
+surface_material_override/0 = SubResource("Mat_board")
+
+[node name="AimPoint" type="Node3D" parent="Pivot"]
+position = Vector3(0, 0.45, 0.03)

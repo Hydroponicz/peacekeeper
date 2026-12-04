@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" format=3]
+
+[ext_resource type="Script" path="res://src/Gameplay/Weapons/WeaponDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "carbine"
+DisplayName = "Patrol Carbine"
+Model = 1
+Mode = 1
+RoundsPerMinute = 750.0
+MagazineSize = 30
+StartingReserve = 120
+ReloadTime = 2.2
+EquipTime = 0.45
+Damage = 30.0
+HeadshotMultiplier = 2.0
+Range = 300.0
+Impulse = 6.0
+HipSpread = 4.0
+AimSpread = 0.2
+MovingSpread = 1.5
+BloomPerShot = 0.35
+MaxBloom = 2.5
+BloomRecovery = 10.0
+RecoilPitch = 1.1
+RecoilPitchRandom = 0.3
+RecoilYawRandom = 0.45
+RecoilPermanent = 0.35
+RecoilRecovery = 12.0
+ShakePerShot = 0.15
+VisualKick = 0.7
+RumbleWeak = 0.35
+RumbleStrong = 0.5
+RumbleDuration = 0.06
+FireVolumeDb = 1.0
+SoundSeed = 23
+SoundDecay = 0.06
+SoundThumpHz = 95.0
+SoundBrightness = 0.8

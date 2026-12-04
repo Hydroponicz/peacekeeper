@@ -28,6 +28,8 @@ public partial class CharacterMotor : CharacterBody3D
     public CharacterIntent Intent { get; set; }
 
     public Gait CurrentGait { get; private set; } = Gait.Idle;
+    /// <summary>True while deliberately aiming (camera framing, animation, accuracy).</summary>
+    public bool IsAiming { get; private set; }
     public float HorizontalSpeed { get; private set; }
 
     /// <summary>
@@ -94,7 +96,7 @@ public partial class CharacterMotor : CharacterBody3D
             gait = Gait.Idle;
             targetSpeed = 0f;
         }
-        else if (intent.Sprint)
+        else if (intent.Sprint && !intent.Aim)
         {
             gait = Gait.Sprint;
             targetSpeed = s.SprintSpeed;
@@ -116,6 +118,10 @@ public partial class CharacterMotor : CharacterBody3D
             targetSpeed = Mathf.Lerp(s.WalkSpeed, s.RunSpeed, Mathf.Clamp(t * 1.6f, 0f, 1f));
         }
 
+        IsAiming = intent.Aim;
+        if (intent.Aim)
+            targetSpeed = Mathf.Min(targetSpeed, s.AimMoveSpeed);
+
         // --- Horizontal velocity ---
         Vector3 velocity = Velocity;
         Vector3 horizontal = new(velocity.X, 0f, velocity.Z);
@@ -135,8 +141,16 @@ public partial class CharacterMotor : CharacterBody3D
             TryStepUp(horizontal * dt);
         MoveAndSlide();
 
-        // --- Face movement direction ---
-        if (stick > 0.001f && grounded)
+        // --- Facing: aim direction while aiming/firing, else movement direction ---
+        if (intent.FaceAim)
+        {
+            float turnRate = Mathf.DegToRad(s.AimTurnSpeed);
+            float yaw = Rotation.Y;
+            float diff = Mathf.Wrap(intent.AimYaw - yaw, -Mathf.Pi, Mathf.Pi);
+            float step = Mathf.Clamp(diff, -turnRate * dt, turnRate * dt);
+            Rotation = new Vector3(0f, yaw + step, 0f);
+        }
+        else if (stick > 0.001f && grounded)
         {
             float turnRate = Mathf.DegToRad(gait == Gait.Sprint ? s.SprintTurnSpeed : s.TurnSpeed);
             float targetYaw = Mathf.Atan2(-moveDir.X, -moveDir.Z);

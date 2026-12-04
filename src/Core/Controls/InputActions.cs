@@ -23,6 +23,16 @@ public static class InputActions
     public static readonly StringName LookLeft = "look_left";
     public static readonly StringName LookRight = "look_right";
 
+    // Combat
+    public static readonly StringName Aim = "aim";
+    public static readonly StringName Fire = "fire";
+    public static readonly StringName Reload = "reload";
+    public static readonly StringName WeaponNext = "weapon_next";
+    public static readonly StringName WeaponPrev = "weapon_prev";
+    public static readonly StringName WeaponHolster = "weapon_holster";
+    public static readonly StringName WeaponSlot1 = "weapon_slot_1";
+    public static readonly StringName WeaponSlot2 = "weapon_slot_2";
+
     // System
     public static readonly StringName Pause = "pause";
     public static readonly StringName DebugToggle = "debug_toggle";

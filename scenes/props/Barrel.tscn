@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/Gameplay/Props/PhysicsProp.cs" id="1_prop"]
+
+[sub_resource type="CylinderShape3D" id="Shape"]
+height = 0.88
+radius = 0.29
+
+[sub_resource type="CylinderMesh" id="Mesh"]
+top_radius = 0.29
+bottom_radius = 0.29
+height = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat"]
+albedo_color = Color(0.18, 0.3, 0.5, 1)
+metallic = 0.5
+roughness = 0.5
+
+[node name="Barrel" type="RigidBody3D"]
+collision_layer = 8
+collision_mask = 9
+mass = 25.0
+script = ExtResource("1_prop")
+
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh")
+surface_material_override/0 = SubResource("Mat")

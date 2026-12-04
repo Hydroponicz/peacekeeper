@@ -69,6 +69,8 @@ public static class DevCoreCommands
         DevConsole.Command("input.rumble", "Test controller vibration: light | heavy | both, or 'input.rumble <weak 0-1> <strong 0-1> <seconds>'.",
             InputCat, RumbleTest, () => RumblePresets);
 
+        ControllerFeedback.RegisterDevCommands();
+
         // ---- System
         DevConsole.Command("sys.info", "Engine, renderer and hardware info.", System, _ =>
         {

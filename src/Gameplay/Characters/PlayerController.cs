@@ -5,6 +5,7 @@ using Godot;
 using Peacekeeper.Core.Controls;
 using Peacekeeper.Core.DevTools;
 using Peacekeeper.Gameplay.Cameras;
+using Peacekeeper.Gameplay.Weapons;
 
 namespace Peacekeeper.Gameplay.Characters;
 
@@ -24,6 +25,14 @@ public partial class PlayerController : Node
 {
     [Export] public CharacterMotor? Pawn { get; set; }
     [Export] public CameraRig? Camera { get; set; }
+    [Export] public WeaponHandler? Weapons { get; set; }
+
+    [ExportGroup("Aiming")]
+    /// <summary>What the crosshair ray can land on (World, Vehicles, Props, Hitboxes).</summary>
+    [Export(PropertyHint.Layers3DPhysics)] public uint AimMask { get; set; } = 1 | 4 | 8 | 16;
+    [Export(PropertyHint.Range, "10,2000,10")] public float AimRange { get; set; } = 1000f;
+    /// <summary>Seconds the body keeps facing the crosshair after a hip-fire shot.</summary>
+    [Export(PropertyHint.Range, "0,3,0.05")] public float HipFireFacingTime { get; set; } = 0.8f;
 
     [ExportGroup("Sprint")]
     [Export] public SprintMode GamepadSprintMode { get; set; } = SprintMode.Toggle;
@@ -33,6 +42,12 @@ public partial class PlayerController : Node
     [Export(PropertyHint.Range, "0,0.5,0.01")] public float MoveDeadzone { get; set; } = 0.12f;
 
     private bool _sprintLatched;
+    private float _faceAimTimer;
+    // Edge-triggered inputs latched from events so quick taps between physics ticks are never lost.
+    private bool _firePressed, _reloadPressed, _holsterPressed;
+    private int _cycle;
+    private int _slot = -1;
+    private readonly Godot.Collections.Array<Rid> _aimExclude = new();
 
     /// <summary>Nodes in this group become teleport targets for the "tp" command.</summary>
     public const string TeleportGroup = "dev_teleport";
@@ -42,9 +57,44 @@ public partial class PlayerController : Node
         // Gather intent before bodies run their physics step.
         ProcessPhysicsPriority = -100;
         RegisterDevCommands();
+        if (Pawn is not null)
+            _aimExclude.Add(Pawn.GetRid());
+        if (Weapons is not null)
+            Weapons.ShotFired += OnShotFired;
     }
 
-    public override void _ExitTree() => DevConsole.UnregisterOwner(this);
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (InputGate.GameplayBlocked || GetTree().Paused)
+            return;
+        if (@event.IsActionPressed(InputActions.Fire)) _firePressed = true;
+        if (@event.IsActionPressed(InputActions.Reload)) _reloadPressed = true;
+        if (@event.IsActionPressed(InputActions.WeaponHolster)) _holsterPressed = true;
+        if (@event.IsActionPressed(InputActions.WeaponNext)) _cycle = 1;
+        if (@event.IsActionPressed(InputActions.WeaponPrev)) _cycle = -1;
+        if (@event.IsActionPressed(InputActions.WeaponSlot1)) _slot = 0;
+        if (@event.IsActionPressed(InputActions.WeaponSlot2)) _slot = 1;
+    }
+
+    private void OnShotFired(ShotEvent shot)
+    {
+        var w = shot.Weapon;
+        if (Camera is not null)
+        {
+            float pitch = w.RecoilPitch + (float)GD.RandRange(-w.RecoilPitchRandom, w.RecoilPitchRandom);
+            float yaw = (float)GD.RandRange(-w.RecoilYawRandom, w.RecoilYawRandom);
+            Camera.AddRecoil(pitch, yaw, w.RecoilPermanent, w.RecoilRecovery);
+            Camera.AddShake(w.ShakePerShot);
+        }
+        ControllerFeedback.Rumble(w.RumbleWeak, w.RumbleStrong, w.RumbleDuration);
+    }
+
+    public override void _ExitTree()
+    {
+        DevConsole.UnregisterOwner(this);
+        if (Weapons is not null)
+            Weapons.ShotFired -= OnShotFired;
+    }
 
     public override void _PhysicsProcess(double delta)
     {
@@ -55,6 +105,7 @@ public partial class PlayerController : Node
         {
             Pawn.Intent = default;
             _sprintLatched = false;
+            ClearEdges();
             return;
         }
 
@@ -64,15 +115,66 @@ public partial class PlayerController : Node
             MoveDeadzone);
 
         bool gamepad = InputDeviceTracker.Instance?.IsUsingGamepad ?? false;
+        bool armed = Weapons?.Current is not null;
+        bool aim = armed && Input.IsActionPressed(InputActions.Aim);
+        bool fireHeld = armed && Input.IsActionPressed(InputActions.Fire);
+        // Edges: event-latched (never miss a quick tap) OR polled (covers programmatic/other input paths).
+        bool firePressed = armed && (_firePressed || Input.IsActionJustPressed(InputActions.Fire));
+        _reloadPressed |= Input.IsActionJustPressed(InputActions.Reload);
+        _holsterPressed |= Input.IsActionJustPressed(InputActions.WeaponHolster);
+        if (_cycle == 0)
+            _cycle = Input.IsActionJustPressed(InputActions.WeaponNext) ? 1 : Input.IsActionJustPressed(InputActions.WeaponPrev) ? -1 : 0;
+
+        // Shooting or aiming always ends a sprint; the body turns to the crosshair.
+        if (aim || fireHeld || firePressed)
+            _sprintLatched = false;
+        if (fireHeld || firePressed)
+            _faceAimTimer = HipFireFacingTime;
+        else
+            _faceAimTimer = Mathf.Max(0f, _faceAimTimer - (float)delta);
+
         var mode = gamepad ? GamepadSprintMode : KeyboardSprintMode;
-        bool sprint = ResolveSprint(mode, stick.Length());
+        bool sprint = !aim && !fireHeld && ResolveSprint(mode, stick.Length());
+
+        Vector3 aimTarget = ComputeAimTarget();
+        Vector3 toTarget = aimTarget - Pawn.GlobalPosition;
+        float aimYaw = toTarget.LengthSquared() > 0.01f ? Mathf.Atan2(-toTarget.X, -toTarget.Z) : Pawn.Rotation.Y;
 
         Pawn.Intent = new CharacterIntent
         {
             Move = ToWorld(stick),
             Sprint = sprint,
             Walk = Input.IsActionPressed(InputActions.Walk),
+            Aim = aim,
+            FaceAim = aim || _faceAimTimer > 0f,
+            AimYaw = aimYaw,
+            AimTarget = aimTarget,
+            FireHeld = fireHeld,
+            FirePressed = firePressed,
+            Reload = _reloadPressed,
+            CycleWeapon = _cycle,
+            SelectSlot = _slot,
+            Holster = _holsterPressed,
         };
+        ClearEdges();
+    }
+
+    private void ClearEdges()
+    {
+        _firePressed = _reloadPressed = _holsterPressed = false;
+        _cycle = 0;
+        _slot = -1;
+    }
+
+    /// <summary>The world point under the crosshair (or far along the ray if nothing is hit).</summary>
+    private Vector3 ComputeAimTarget()
+    {
+        if (Camera is null || Pawn is null)
+            return Pawn?.GlobalPosition + Pawn?.Facing * 50f ?? Vector3.Zero;
+        var (origin, dir) = Camera.GetAimRay();
+        var q = PhysicsRayQueryParameters3D.Create(origin, origin + dir * AimRange, AimMask, _aimExclude);
+        var hit = Pawn.GetWorld3D().DirectSpaceState.IntersectRay(q);
+        return hit.Count > 0 ? hit["position"].AsVector3() : origin + dir * AimRange;
     }
 
     private bool ResolveSprint(SprintMode mode, float stickAmount)

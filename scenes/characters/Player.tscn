@@ -2,13 +2,18 @@
 
 [ext_resource type="Script" path="res://src/Gameplay/Characters/CharacterMotor.cs" id="1_motor"]
 [ext_resource type="Resource" path="res://resources/settings/officer_movement.tres" id="2_move"]
+[ext_resource type="Script" path="res://src/Gameplay/Weapons/WeaponHandler.cs" id="3_weapons"]
+[ext_resource type="Script" path="res://src/Gameplay/Weapons/WeaponVisual.cs" id="4_wvis"]
+[ext_resource type="Script" path="res://src/Gameplay/Weapons/WeaponDefinition.cs" id="5_wdef"]
+[ext_resource type="Resource" path="res://resources/weapons/pistol.tres" id="6_pistol"]
+[ext_resource type="Resource" path="res://resources/weapons/carbine.tres" id="7_carbine"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
 height = 1.8
 radius = 0.35
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
-radius = 0.35
+radius = 0.24
 height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="Mat_uniform"]
@@ -23,7 +28,7 @@ albedo_color = Color(0.95, 0.78, 0.2, 1)
 
 [node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("Visual")]
 collision_layer = 2
-collision_mask = 1
+collision_mask = 9
 script = ExtResource("1_motor")
 Settings = ExtResource("2_move")
 Visual = NodePath("Visual")
@@ -40,6 +45,16 @@ mesh = SubResource("CapsuleMesh_body")
 surface_material_override/0 = SubResource("Mat_uniform")
 
 [node name="Visor" type="MeshInstance3D" parent="Visual"]
-position = Vector3(0, 1.55, -0.28)
+position = Vector3(0, 1.55, -0.19)
 mesh = SubResource("BoxMesh_visor")
 surface_material_override/0 = SubResource("Mat_visor")
+
+[node name="WeaponVisual" type="Node3D" parent="Visual"]
+script = ExtResource("4_wvis")
+
+[node name="WeaponHandler" type="Node" parent="." node_paths=PackedStringArray("Character", "Visual")]
+script = ExtResource("3_weapons")
+Character = NodePath("..")
+Visual = NodePath("../Visual/WeaponVisual")
+Loadout = Array[ExtResource("5_wdef")]([ExtResource("6_pistol"), ExtResource("7_carbine")])
+RegisterDevCommands = true

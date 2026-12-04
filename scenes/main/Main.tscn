@@ -6,6 +6,10 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/CameraRig.tscn" id="4_rig"]
 [ext_resource type="Script" path="res://src/Gameplay/Characters/PlayerController.cs" id="5_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DebugOverlay.tscn" id="6_dbg"]
+[ext_resource type="Script" path="res://src/Gameplay/Combat/CombatFx.cs" id="7_fx"]
+[ext_resource type="Script" path="res://src/Gameplay/Combat/AimAssist.cs" id="8_assist"]
+[ext_resource type="Resource" path="res://resources/settings/aim_assist.tres" id="9_assist_cfg"]
+[ext_resource type="Script" path="res://src/Gameplay/UI/CombatHud.cs" id="10_hud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.32, 0.48, 0.72, 1)
@@ -57,16 +61,30 @@ directional_shadow_max_distance = 120.0
 [node name="Player" parent="World" instance=ExtResource("3_player")]
 position = Vector3(0, 0.05, 2)
 
-[node name="CameraRig" parent="World" node_paths=PackedStringArray("Target") instance=ExtResource("4_rig")]
+[node name="CameraRig" parent="World" node_paths=PackedStringArray("Target", "Assist") instance=ExtResource("4_rig")]
 Target = NodePath("../Player")
+Assist = NodePath("../AimAssist")
 
-[node name="PlayerController" type="Node" parent="World" node_paths=PackedStringArray("Pawn", "Camera")]
+[node name="AimAssist" type="Node" parent="World"]
+script = ExtResource("8_assist")
+Settings = ExtResource("9_assist_cfg")
+
+[node name="CombatFx" type="Node3D" parent="World"]
+script = ExtResource("7_fx")
+
+[node name="PlayerController" type="Node" parent="World" node_paths=PackedStringArray("Pawn", "Camera", "Weapons")]
 script = ExtResource("5_ctrl")
 Pawn = NodePath("../Player")
 Camera = NodePath("../CameraRig")
+Weapons = NodePath("../Player/WeaponHandler")
 
 [node name="DebugOverlay" parent="." node_paths=PackedStringArray("Watch") instance=ExtResource("6_dbg")]
 Watch = NodePath("../World/Player")
+
+[node name="CombatHud" type="CanvasLayer" parent="." node_paths=PackedStringArray("Weapons", "Rig")]
+script = ExtResource("10_hud")
+Weapons = NodePath("../World/Player/WeaponHandler")
+Rig = NodePath("../World/CameraRig")
 
 [node name="PauseLayer" type="CanvasLayer" parent="."]
 layer = 10
