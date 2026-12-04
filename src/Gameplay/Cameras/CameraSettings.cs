@@ -40,4 +40,6 @@ public partial class CameraSettings : Resource
     [Export] public bool InvertY { get; set; }
     /// <summary>Radius of the collision probe that keeps the camera out of walls.</summary>
     [Export(PropertyHint.Range, "0.05,0.6,0.01")] public float CollisionRadius { get; set; } = 0.2f;
+    /// <summary>How quickly the camera eases back out after a wall stops blocking it.</summary>
+    [Export(PropertyHint.Range, "0.5,30,0.5")] public float CollisionReturnSharpness { get; set; } = 6f;
 }

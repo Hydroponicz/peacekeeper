@@ -21,11 +21,20 @@ public partial class CharacterMotor : CharacterBody3D
 {
     [Export] public MovementSettings Settings { get; set; } = new();
 
+    /// <summary>Visual root (mesh/skeleton). Offset briefly after step-ups so stairs look smooth.</summary>
+    [Export] public Node3D? Visual { get; set; }
+
     /// <summary>Set by a controller before this body's physics step.</summary>
     public CharacterIntent Intent { get; set; }
 
     public Gait CurrentGait { get; private set; } = Gait.Idle;
     public float HorizontalSpeed { get; private set; }
+
+    /// <summary>
+    /// How far the visuals currently lag below the physics body after a step-up (metres).
+    /// Cameras subtract this so they glide up stairs too.
+    /// </summary>
+    public float StepSmoothingOffset { get; private set; }
 
     /// <summary>Direction the body faces (world space, flat).</summary>
     public Vector3 Facing => -GlobalBasis.Z;
@@ -43,7 +52,9 @@ public partial class CharacterMotor : CharacterBody3D
         _gravity = (float)ProjectSettings.GetSetting("physics/3d/default_gravity", 9.8);
         foreach (Node child in GetChildren())
         {
-            if (child is CollisionShape3D { Shape: CapsuleShape3D capsule })
+            if (child is CollisionShape3D { Shape: CylinderShape3D cylinder })
+                _bodyRadius = cylinder.Radius;
+            else if (child is CollisionShape3D { Shape: CapsuleShape3D capsule })
                 _bodyRadius = capsule.Radius;
         }
         ApplySettings();
@@ -228,6 +239,20 @@ public partial class CharacterMotor : CharacterBody3D
             return;
 
         GlobalPosition += Vector3.Up * rise;
+        StepSmoothingOffset = Mathf.Min(StepSmoothingOffset + rise, Settings.MaxStepHeight * 2f);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (StepSmoothingOffset <= 0f)
+            return;
+        // Exponential glide: ~90% of the step is caught up in StepSmoothingTime.
+        float k = Settings.StepSmoothingTime > 0f ? 2.3f / Settings.StepSmoothingTime : 1000f;
+        StepSmoothingOffset *= Mathf.Exp(-k * (float)delta);
+        if (StepSmoothingOffset < 0.002f)
+            StepSmoothingOffset = 0f;
+        if (Visual is not null)
+            Visual.Position = new Vector3(0f, -StepSmoothingOffset, 0f);
     }
 
     private bool IsWalkableTopAt(Vector3 contact, Vector3 forward, float walkableY)

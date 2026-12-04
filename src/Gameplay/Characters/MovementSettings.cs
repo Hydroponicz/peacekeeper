@@ -42,4 +42,6 @@ public partial class MovementSettings : Resource
     [Export(PropertyHint.Range, "0,1,0.01")] public float FloorSnapLength { get; set; } = 0.35f;
     /// <summary>Tallest ledge (curb, stair) the character walks up without jumping. 0 disables.</summary>
     [Export(PropertyHint.Range, "0,0.6,0.01")] public float MaxStepHeight { get; set; } = 0.35f;
+    /// <summary>Seconds for the model/camera to glide up after a step (0 = instant pop).</summary>
+    [Export(PropertyHint.Range, "0,0.4,0.01")] public float StepSmoothingTime { get; set; } = 0.1f;
 }

@@ -24,7 +24,6 @@ func _initialize() -> void:
 	await frames(30)
 	var player: CharacterBody3D = main.get_node("World/Player")
 	var rig: Node3D = main.get_node("World/CameraRig")
-	var arm: SpringArm3D = rig.get_node("Yaw/Pitch/SpringArm3D")
 	var tracker = root.get_node("InputDeviceTracker")
 	var ok := true
 
@@ -45,9 +44,9 @@ func _initialize() -> void:
 	pad_axis(JOY_AXIS_LEFT_Y, 0.0)
 
 	# Right stick turns camera
-	var yaw0: float = rig.get_node("Yaw").rotation.y
+	var yaw0: float = rig.get("Yaw")
 	pad_axis(JOY_AXIS_RIGHT_X, 1.0); await frames(30); pad_axis(JOY_AXIS_RIGHT_X, 0.0)
-	var yaw1: float = rig.get_node("Yaw").rotation.y
+	var yaw1: float = rig.get("Yaw")
 	print("camera yaw change=%.2f rad" % (yaw1 - yaw0))
 	ok = ok and abs(yaw1 - yaw0) > 0.3
 
@@ -56,7 +55,7 @@ func _initialize() -> void:
 	rig.set("_yaw", PI)  # look toward +Z... camera sits on -Z side; use wall test instead
 	rig.set("_yaw", PI / 2)  # camera to the side -> into the corridor wall
 	await frames(60)
-	var cam_dist: float = arm.get_hit_length()
+	var cam_dist: float = rig.get("CurrentDistance")
 	print("spring arm hit length in corridor=%.2f (open=3.2)" % cam_dist)
 	ok = ok and cam_dist < 2.0
 

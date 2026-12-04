@@ -9,12 +9,14 @@ Run from the project folder (Windows PowerShell; adjust the Godot path):
 & "C:\Godot\Godot_v4.7.2-stable_mono_win64_console.exe" --headless --path . --script res://tests/test_movement.gd
 & "C:\Godot\Godot_v4.7.2-stable_mono_win64_console.exe" --headless --path . --script res://tests/test_gamepad.gd
 & "C:\Godot\Godot_v4.7.2-stable_mono_win64_console.exe" --headless --path . --script res://tests/test_dev_console.gd
+& "C:\Godot\Godot_v4.7.2-stable_mono_win64_console.exe" --headless --path . --script res://tests/test_camera_clip.gd
 ```
 
 Build the C# project first (Godot editor Build button, or `dotnet build`).
 
 | Script | Covers |
 |---|---|
-| `test_movement.gd` | walk/run/sprint speeds, stopping, ledge step-up limits, stairs, slope limits |
-| `test_gamepad.gd` | L3 sprint toggle + cancel, right-stick camera, camera collision |
+| `test_movement.gd` | speeds, responsiveness timings, ledge limits (incl. diagonal/sprint at 40 cm), step bob, stairs, slopes, fall time |
+| `test_gamepad.gd` | L3 sprint toggle + cancel, right-stick camera, camera pull-in |
+| `test_camera_clip.gd` | 360° camera sweeps at walls/tunnel/pillars: camera never inside geometry, view never blocked |
 | `test_dev_console.gd` | hold/tap Create, input blocking, L1/R1 categories, D-pad adjust, typed commands, teleport, reset, error capture, close |

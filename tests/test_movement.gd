@@ -74,6 +74,36 @@ func _initialize() -> void:
 		print("ledge %.1fm: max_y=%.2f z=%.2f climbed=%s" % [h, max_y, player.global_position.z, on_top])
 		ok = ok and (on_top == (h <= 0.35))
 
+	# 5b. 40 cm block must not be climbed from any angle or speed; 30 cm step must not bob
+	for cfg in [[0.5, false], [0.5, true], [-0.5, true]]:
+		await place(Vector3(-23.5, 0.05, -4.5), 0.0)
+		rig.set("_yaw", 0.0)
+		Input.action_press("move_forward", 1.0)
+		Input.action_press("move_right" if cfg[0] > 0 else "move_left", abs(cfg[0]))
+		if cfg[1]: Input.action_press("sprint")
+		var top_y := 0.0
+		for i in 90:
+			await physics_frame
+			# Only count height while over the 40 cm block's footprint (x -25..-22, z -6.5..-9.5)
+			var p := player.global_position
+			if p.x > -25.2 and p.x < -21.8 and p.z < -6.0:
+				top_y = max(top_y, p.y)
+		release_all()
+		print("40cm diagonal %s sprint=%s: max_y=%.3f" % [cfg[0], cfg[1], top_y])
+		ok = ok and top_y < 0.05
+	await place(Vector3(-19, 0.05, -4.5), 0.0)
+	Input.action_press("move_forward", 1.0)
+	var on_step := false
+	var min_after := 1.0
+	for i in 60:
+		await physics_frame
+		var y := player.global_position.y
+		if y > 0.29: on_step = true
+		if on_step and player.global_position.z > -9.4: min_after = min(min_after, y)
+	release_all()
+	print("30cm step bob: lowest y after stepping up=%.3f" % min_after)
+	ok = ok and on_step and min_after > 0.29
+
 	# 6. Stairs (x=-19, start z=-21.8 going -Z, top 2.04 m)
 	await place(Vector3(-19, 0.05, -19), 0.0)
 	await run_for("move_forward", 1.0, 2.5)

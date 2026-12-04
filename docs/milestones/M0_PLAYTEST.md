@@ -40,6 +40,14 @@ The game switches between gamepad and keyboard automatically, whichever you touc
 | 2 m drop airtime | ~0.65 s | 0.45 s (2× gravity) |
 | Run speed | 4.6 m/s | 4.0 m/s |
 
+### Round 3 fixes (after "stutter on the 40 cm block, camera clips through walls/tunnel")
+- Collision body is now a flat-bottomed cylinder: the 40 cm block is cleanly blocked from every angle
+  (it used to half-climb it from a diagonal), and steps no longer bob.
+- Step-ups glide visually over ~0.1 s (`player.step_smoothing_time`, 0 = instant).
+- Camera collision rewritten: checks head → shoulder → camera every frame with no lag, pulls in instantly,
+  eases out (`camera.collision_return_sharpness`, `camera.collision_radius`). The 360° clipping sweep went
+  from 424 bad frames to 0.
+
 New dials in the console (Player category): `player.direction_change_speed` (how fast you change direction),
 `player.pivot_angle` (how sharp a turn counts as a brake-and-go), plus `player.acceleration`,
 `player.deceleration`, `player.gravity_scale`.
