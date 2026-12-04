@@ -1,0 +1,941 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://resources/materials/greybox_ground.tres" id="1_ground"]
+[ext_resource type="Material" path="res://resources/materials/greybox_wall.tres" id="2_wall"]
+[ext_resource type="Material" path="res://resources/materials/greybox_accent.tres" id="3_accent"]
+[ext_resource type="Material" path="res://resources/materials/greybox_blue.tres" id="4_blue"]
+
+[node name="TestMap" type="Node3D"]
+
+[node name="Ground" type="CSGBox3D" parent="."]
+position = Vector3(0, -0.5, 0)
+use_collision = true
+size = Vector3(240, 1, 240)
+material = ExtResource("1_ground")
+
+
+[node name="Perimeter0" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.6, -120)
+use_collision = true
+size = Vector3(240, 1.2, 1)
+material = ExtResource("2_wall")
+
+
+[node name="Perimeter1" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.6, 120)
+use_collision = true
+size = Vector3(240, 1.2, 1)
+material = ExtResource("2_wall")
+
+
+[node name="Perimeter2" type="CSGBox3D" parent="."]
+position = Vector3(-120, 0.6, 0)
+use_collision = true
+size = Vector3(1, 1.2, 240)
+material = ExtResource("2_wall")
+
+
+[node name="Perimeter3" type="CSGBox3D" parent="."]
+position = Vector3(120, 0.6, 0)
+use_collision = true
+size = Vector3(1, 1.2, 240)
+material = ExtResource("2_wall")
+
+
+[node name="LanePost_10_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -10)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_10_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -10)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_10" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -10)
+billboard = 1
+pixel_size = 0.004
+text = "10 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_20_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -20)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_20_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -20)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_20" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -20)
+billboard = 1
+pixel_size = 0.004
+text = "20 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_30_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -30)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_30_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -30)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_30" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -30)
+billboard = 1
+pixel_size = 0.004
+text = "30 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_40_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -40)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_40_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -40)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_40" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -40)
+billboard = 1
+pixel_size = 0.004
+text = "40 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_50_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -50)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_50_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -50)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_50" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -50)
+billboard = 1
+pixel_size = 0.004
+text = "50 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_60_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -60)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_60_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -60)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_60" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -60)
+billboard = 1
+pixel_size = 0.004
+text = "60 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_70_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -70)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_70_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -70)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_70" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -70)
+billboard = 1
+pixel_size = 0.004
+text = "70 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_80_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -80)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_80_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -80)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_80" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -80)
+billboard = 1
+pixel_size = 0.004
+text = "80 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_90_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -90)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_90_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -90)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_90" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -90)
+billboard = 1
+pixel_size = 0.004
+text = "90 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LanePost_100_L" type="CSGBox3D" parent="."]
+position = Vector3(-3, 0.6, -100)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LanePost_100_R" type="CSGBox3D" parent="."]
+position = Vector3(3, 0.6, -100)
+use_collision = true
+size = Vector3(0.2, 1.2, 0.2)
+material = ExtResource("3_accent")
+
+
+[node name="LaneLabel_100" type="Label3D" parent="."]
+position = Vector3(-3, 1.7, -100)
+billboard = 1
+pixel_size = 0.004
+text = "100 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="LaneTitle" type="Label3D" parent="."]
+position = Vector3(0, 2.5, -4)
+billboard = 1
+pixel_size = 0.004
+text = "SPEED LANE  (debug panel shows speed)"
+font_size = 72
+outline_size = 18
+
+
+[node name="Ramp_10" type="CSGPolygon3D" parent="."]
+position = Vector3(16, 0, -4)
+rotation = Vector3(0, 1.5708, 0)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 8, 0, 8, 1.411)
+depth = 4.0
+material = ExtResource("3_accent")
+
+
+[node name="RampTop_10" type="CSGBox3D" parent="."]
+position = Vector3(14, 0.705308, -14)
+use_collision = true
+size = Vector3(4, 1.41062, 4)
+material = ExtResource("2_wall")
+
+
+[node name="RampLabel_10" type="Label3D" parent="."]
+position = Vector3(14, 2.2, -2.5)
+billboard = 1
+pixel_size = 0.004
+text = "10°"
+font_size = 96
+outline_size = 18
+
+
+[node name="Ramp_20" type="CSGPolygon3D" parent="."]
+position = Vector3(23, 0, -4)
+rotation = Vector3(0, 1.5708, 0)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 8, 0, 8, 2.912)
+depth = 4.0
+material = ExtResource("3_accent")
+
+
+[node name="RampTop_20" type="CSGBox3D" parent="."]
+position = Vector3(21, 1.45588, -14)
+use_collision = true
+size = Vector3(4, 2.91176, 4)
+material = ExtResource("2_wall")
+
+
+[node name="RampLabel_20" type="Label3D" parent="."]
+position = Vector3(21, 2.2, -2.5)
+billboard = 1
+pixel_size = 0.004
+text = "20°"
+font_size = 96
+outline_size = 18
+
+
+[node name="Ramp_30" type="CSGPolygon3D" parent="."]
+position = Vector3(30, 0, -4)
+rotation = Vector3(0, 1.5708, 0)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 8, 0, 8, 4.619)
+depth = 4.0
+material = ExtResource("3_accent")
+
+
+[node name="RampTop_30" type="CSGBox3D" parent="."]
+position = Vector3(28, 2.3094, -14)
+use_collision = true
+size = Vector3(4, 4.6188, 4)
+material = ExtResource("2_wall")
+
+
+[node name="RampLabel_30" type="Label3D" parent="."]
+position = Vector3(28, 2.2, -2.5)
+billboard = 1
+pixel_size = 0.004
+text = "30°"
+font_size = 96
+outline_size = 18
+
+
+[node name="Ramp_40" type="CSGPolygon3D" parent="."]
+position = Vector3(37, 0, -4)
+rotation = Vector3(0, 1.5708, 0)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 8, 0, 8, 6.713)
+depth = 4.0
+material = ExtResource("3_accent")
+
+
+[node name="RampTop_40" type="CSGBox3D" parent="."]
+position = Vector3(35, 3.3564, -14)
+use_collision = true
+size = Vector3(4, 6.7128, 4)
+material = ExtResource("2_wall")
+
+
+[node name="RampLabel_40" type="Label3D" parent="."]
+position = Vector3(35, 2.2, -2.5)
+billboard = 1
+pixel_size = 0.004
+text = "40°"
+font_size = 96
+outline_size = 18
+
+
+[node name="Ramp_50" type="CSGPolygon3D" parent="."]
+position = Vector3(44, 0, -4)
+rotation = Vector3(0, 1.5708, 0)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 8, 0, 8, 9.534)
+depth = 4.0
+material = ExtResource("3_accent")
+
+
+[node name="RampTop_50" type="CSGBox3D" parent="."]
+position = Vector3(42, 4.76701, -14)
+use_collision = true
+size = Vector3(4, 9.53403, 4)
+material = ExtResource("2_wall")
+
+
+[node name="RampLabel_50" type="Label3D" parent="."]
+position = Vector3(42, 2.2, -2.5)
+billboard = 1
+pixel_size = 0.004
+text = "50°"
+font_size = 96
+outline_size = 18
+
+
+[node name="RampTitle" type="Label3D" parent="."]
+position = Vector3(28, 3.4, -1.5)
+billboard = 1
+pixel_size = 0.004
+text = "SLOPES (max walkable 46°)"
+font_size = 72
+outline_size = 18
+
+
+[node name="Step_10cm" type="CSGBox3D" parent="."]
+position = Vector3(-10, 0.05, -8)
+use_collision = true
+size = Vector3(3, 0.1, 3)
+material = ExtResource("4_blue")
+
+
+[node name="StepLabel_10" type="Label3D" parent="."]
+position = Vector3(-10, 1.1, -6.2)
+billboard = 1
+pixel_size = 0.004
+text = "10 cm"
+font_size = 96
+outline_size = 18
+
+
+[node name="Step_20cm" type="CSGBox3D" parent="."]
+position = Vector3(-14.5, 0.1, -8)
+use_collision = true
+size = Vector3(3, 0.2, 3)
+material = ExtResource("4_blue")
+
+
+[node name="StepLabel_20" type="Label3D" parent="."]
+position = Vector3(-14.5, 1.2, -6.2)
+billboard = 1
+pixel_size = 0.004
+text = "20 cm"
+font_size = 96
+outline_size = 18
+
+
+[node name="Step_30cm" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.15, -8)
+use_collision = true
+size = Vector3(3, 0.3, 3)
+material = ExtResource("4_blue")
+
+
+[node name="StepLabel_30" type="Label3D" parent="."]
+position = Vector3(-19, 1.3, -6.2)
+billboard = 1
+pixel_size = 0.004
+text = "30 cm"
+font_size = 96
+outline_size = 18
+
+
+[node name="Step_40cm" type="CSGBox3D" parent="."]
+position = Vector3(-23.5, 0.2, -8)
+use_collision = true
+size = Vector3(3, 0.4, 3)
+material = ExtResource("4_blue")
+
+
+[node name="StepLabel_40" type="Label3D" parent="."]
+position = Vector3(-23.5, 1.4, -6.2)
+billboard = 1
+pixel_size = 0.004
+text = "40 cm"
+font_size = 96
+outline_size = 18
+
+
+[node name="Step_50cm" type="CSGBox3D" parent="."]
+position = Vector3(-28, 0.25, -8)
+use_collision = true
+size = Vector3(3, 0.5, 3)
+material = ExtResource("4_blue")
+
+
+[node name="StepLabel_50" type="Label3D" parent="."]
+position = Vector3(-28, 1.5, -6.2)
+billboard = 1
+pixel_size = 0.004
+text = "50 cm"
+font_size = 96
+outline_size = 18
+
+
+[node name="StepTitle" type="Label3D" parent="."]
+position = Vector3(-19, 2.6, -5)
+billboard = 1
+pixel_size = 0.004
+text = "LEDGES (max step 35 cm)"
+font_size = 72
+outline_size = 18
+
+
+[node name="Sidewalk_Curb" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.075, -16)
+use_collision = true
+size = Vector3(24, 0.15, 3)
+material = ExtResource("2_wall")
+
+
+[node name="CurbLabel" type="Label3D" parent="."]
+position = Vector3(-19, 1.2, -14.3)
+billboard = 1
+pixel_size = 0.004
+text = "15 cm curb / sidewalk"
+font_size = 96
+outline_size = 18
+
+
+[node name="Stair_00" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.085, -22)
+use_collision = true
+size = Vector3(3, 0.17, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_01" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.17, -22.3)
+use_collision = true
+size = Vector3(3, 0.34, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_02" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.255, -22.6)
+use_collision = true
+size = Vector3(3, 0.51, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_03" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.34, -22.9)
+use_collision = true
+size = Vector3(3, 0.68, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_04" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.425, -23.2)
+use_collision = true
+size = Vector3(3, 0.85, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_05" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.51, -23.5)
+use_collision = true
+size = Vector3(3, 1.02, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_06" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.595, -23.8)
+use_collision = true
+size = Vector3(3, 1.19, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_07" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.68, -24.1)
+use_collision = true
+size = Vector3(3, 1.36, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_08" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.765, -24.4)
+use_collision = true
+size = Vector3(3, 1.53, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_09" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.85, -24.7)
+use_collision = true
+size = Vector3(3, 1.7, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_10" type="CSGBox3D" parent="."]
+position = Vector3(-19, 0.935, -25)
+use_collision = true
+size = Vector3(3, 1.87, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Stair_11" type="CSGBox3D" parent="."]
+position = Vector3(-19, 1.02, -25.3)
+use_collision = true
+size = Vector3(3, 2.04, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="StairLanding" type="CSGBox3D" parent="."]
+position = Vector3(-19, 1.02, -27.45)
+use_collision = true
+size = Vector3(3, 2.04, 4)
+material = ExtResource("2_wall")
+
+
+[node name="StairLabel" type="Label3D" parent="."]
+position = Vector3(-19, 1.4, -20.5)
+billboard = 1
+pixel_size = 0.004
+text = "Stairs 17 cm (walk off the top to test falling)"
+font_size = 96
+outline_size = 18
+
+
+[node name="Corridor_WallL" type="CSGBox3D" parent="."]
+position = Vector3(-1.75, 2, 25)
+use_collision = true
+size = Vector3(0.5, 4, 30)
+material = ExtResource("2_wall")
+
+
+[node name="Corridor_WallR" type="CSGBox3D" parent="."]
+position = Vector3(1.75, 2, 25)
+use_collision = true
+size = Vector3(0.5, 4, 30)
+material = ExtResource("2_wall")
+
+
+[node name="Tunnel_Roof" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.75, 32)
+use_collision = true
+size = Vector3(4, 0.3, 10)
+material = ExtResource("2_wall")
+
+
+[node name="CorridorLabel" type="Label3D" parent="."]
+position = Vector3(0, 4.6, 10)
+billboard = 1
+pixel_size = 0.004
+text = "CAMERA COLLISION: corridor + low tunnel"
+font_size = 72
+outline_size = 18
+
+
+[node name="Pillar_00" type="CSGBox3D" parent="."]
+position = Vector3(20, 2, 14)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_01" type="CSGBox3D" parent="."]
+position = Vector3(20, 2, 17)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_02" type="CSGBox3D" parent="."]
+position = Vector3(20, 2, 20)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_03" type="CSGBox3D" parent="."]
+position = Vector3(20, 2, 23)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_04" type="CSGBox3D" parent="."]
+position = Vector3(20, 2, 26)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_10" type="CSGBox3D" parent="."]
+position = Vector3(23, 2, 14)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_11" type="CSGBox3D" parent="."]
+position = Vector3(23, 2, 17)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_12" type="CSGBox3D" parent="."]
+position = Vector3(23, 2, 20)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_13" type="CSGBox3D" parent="."]
+position = Vector3(23, 2, 23)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_14" type="CSGBox3D" parent="."]
+position = Vector3(23, 2, 26)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_20" type="CSGBox3D" parent="."]
+position = Vector3(26, 2, 14)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_21" type="CSGBox3D" parent="."]
+position = Vector3(26, 2, 17)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_22" type="CSGBox3D" parent="."]
+position = Vector3(26, 2, 20)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_23" type="CSGBox3D" parent="."]
+position = Vector3(26, 2, 23)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_24" type="CSGBox3D" parent="."]
+position = Vector3(26, 2, 26)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_30" type="CSGBox3D" parent="."]
+position = Vector3(29, 2, 14)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_31" type="CSGBox3D" parent="."]
+position = Vector3(29, 2, 17)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_32" type="CSGBox3D" parent="."]
+position = Vector3(29, 2, 20)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_33" type="CSGBox3D" parent="."]
+position = Vector3(29, 2, 23)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_34" type="CSGBox3D" parent="."]
+position = Vector3(29, 2, 26)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_40" type="CSGBox3D" parent="."]
+position = Vector3(32, 2, 14)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_41" type="CSGBox3D" parent="."]
+position = Vector3(32, 2, 17)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_42" type="CSGBox3D" parent="."]
+position = Vector3(32, 2, 20)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_43" type="CSGBox3D" parent="."]
+position = Vector3(32, 2, 23)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="Pillar_44" type="CSGBox3D" parent="."]
+position = Vector3(32, 2, 26)
+use_collision = true
+size = Vector3(0.6, 4, 0.6)
+material = ExtResource("2_wall")
+
+
+[node name="PillarLabel" type="Label3D" parent="."]
+position = Vector3(26, 4.8, 12)
+billboard = 1
+pixel_size = 0.004
+text = "PILLARS"
+font_size = 72
+outline_size = 18
+
+
+[node name="Scale_Car" type="CSGBox3D" parent="."]
+position = Vector3(-7, 0.725, 6)
+use_collision = true
+size = Vector3(1.85, 1.45, 4.5)
+material = ExtResource("4_blue")
+
+
+[node name="CarLabel" type="Label3D" parent="."]
+position = Vector3(-7, 2.2, 6)
+billboard = 1
+pixel_size = 0.004
+text = "sedan size 4.5 x 1.85 x 1.45 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="Scale_DoorWall" type="CSGBox3D" parent="."]
+position = Vector3(-15, 1.5, 8)
+use_collision = true
+size = Vector3(6, 3, 0.3)
+material = ExtResource("2_wall")
+
+
+[node name="Doorway" type="CSGBox3D" parent="Scale_DoorWall"]
+position = Vector3(0, -0.45, 0)
+operation = 2
+size = Vector3(1, 2.1, 0.6)
+
+
+[node name="DoorLabel" type="Label3D" parent="."]
+position = Vector3(-15, 3.6, 8)
+billboard = 1
+pixel_size = 0.004
+text = "doorway 1.0 x 2.1 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="Scale_Building" type="CSGBox3D" parent="."]
+position = Vector3(-30, 3.5, 22)
+use_collision = true
+size = Vector3(10, 7, 10)
+material = ExtResource("2_wall")
+
+
+[node name="BuildingLabel" type="Label3D" parent="."]
+position = Vector3(-30, 8, 16.5)
+billboard = 1
+pixel_size = 0.004
+text = "2-storey building 7 m"
+font_size = 96
+outline_size = 18
+
+
+[node name="Teleports" type="Node3D" parent="."]
+
+
+[node name="spawn" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(0, 0.05, 2)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="speed_lane" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(0, 0.05, -2)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="slopes" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(28, 0.05, 0)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="ledges" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(-19, 0.05, -3)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="stairs" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(-19, 0.05, -19)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="stairs_top" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(-19, 2.1, -27)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="corridor" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(0, 0.05, 11)
+rotation = Vector3(0, 3.14159, 0)
+
+
+[node name="tunnel" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(0, 0.05, 31)
+rotation = Vector3(0, 3.14159, 0)
+
+
+[node name="pillars" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(26, 0.05, 10)
+rotation = Vector3(0, 3.14159, 0)
+
+
+[node name="scale_refs" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(-10, 0.05, 2)
+rotation = Vector3(0, 1.5708, 0)

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="CameraSettings" format=3]
+
+[ext_resource type="Script" path="res://src/Gameplay/Cameras/CameraSettings.cs" id="1"]
+
+[resource]
+script = ExtResource("1")

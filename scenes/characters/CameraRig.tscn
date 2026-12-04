@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/Gameplay/Cameras/CameraRig.cs" id="1_rig"]
+[ext_resource type="Resource" path="res://resources/settings/third_person_camera.tres" id="2_cam"]
+
+[node name="CameraRig" type="Node3D"]
+script = ExtResource("1_rig")
+Settings = ExtResource("2_cam")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 70.0
+near = 0.05
+far = 2000.0

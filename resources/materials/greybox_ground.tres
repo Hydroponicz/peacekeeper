@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/greybox_grid.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/base_color = Color(0.42, 0.43, 0.45, 1)
+shader_parameter/line_color = Color(0.32, 0.33, 0.35, 1)
+shader_parameter/major_color = Color(0.2, 0.21, 0.23, 1)
