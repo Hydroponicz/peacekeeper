@@ -886,3 +886,56 @@ pixel_size = 0.004
 text = "2-storey building 7 m"
 font_size = 96
 outline_size = 18
+
+
+[node name="Teleports" type="Node3D" parent="."]
+
+
+[node name="spawn" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(0, 0.05, 2)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="speed_lane" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(0, 0.05, -2)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="slopes" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(28, 0.05, 0)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="ledges" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(-19, 0.05, -3)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="stairs" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(-19, 0.05, -19)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="stairs_top" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(-19, 2.1, -27)
+rotation = Vector3(0, 0, 0)
+
+
+[node name="corridor" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(0, 0.05, 11)
+rotation = Vector3(0, 3.14159, 0)
+
+
+[node name="tunnel" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(0, 0.05, 31)
+rotation = Vector3(0, 3.14159, 0)
+
+
+[node name="pillars" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(26, 0.05, 10)
+rotation = Vector3(0, 3.14159, 0)
+
+
+[node name="scale_refs" type="Marker3D" parent="Teleports" groups=["dev_teleport"]]
+position = Vector3(-10, 0.05, 2)
+rotation = Vector3(0, 1.5708, 0)

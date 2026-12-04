@@ -13,7 +13,8 @@
 | Sprint | **L3** click (toggle, cancels when you let go of the stick) | Hold Shift |
 | Walk | – (use light stick tilt) | Hold Alt |
 | Pause menu | Options | Esc |
-| Debug panel | Create | F1 |
+| Debug panel | Tap Create | Tap F1 |
+| **Dev console** | **Hold Create** | ` (backtick) |
 
 The game switches between gamepad and keyboard automatically, whichever you touch last.
 
@@ -33,6 +34,18 @@ The game switches between gamepad and keyboard automatically, whichever you touc
 5. **Sprint on L3 toggle:** does this feel right, or do you prefer holding a button (e.g. Cross or R1)?
 6. **Sprint camera:** it pulls back slightly and widens the field of view. Keep it, make it stronger or weaker, or remove it?
 
+## Dev console
+Hold **Create** to open it. Use L1/R1 to pick a category, the D-pad to select, left/right to change values
+and Cross to run or toggle. Useful for this milestone:
+- `tp` (choose a location with left/right, then Cross): jump straight to any test area
+- **Player** and **Camera** categories: change any movement or camera value live
+- `player.save` / `camera.save`: keep the values you like (they're written to the settings files)
+- `player.print`: dump your values so you can paste them to me
+- `time.scale`: slow motion, useful for watching how the camera reacts
+- `input.devices` / `input.rumble`: check that the DualSense is detected and that vibration works
+
+Full reference: [docs/DEV_CONSOLE.md](../DEV_CONSOLE.md)
+
 ## Tweaking values yourself (no code)
 While the game runs: in the editor, open the **Remote** tab of the scene tree, or edit the files directly:
 - `resources/settings/officer_movement.tres`: speeds, acceleration, turning, step height
@@ -47,3 +60,5 @@ Run headless in Godot 4.7.2 .NET on Linux:
 - 30° slope walkable, 50° slope not.
 - Gamepad: L3 toggles sprint, which cancels when the stick is released; right stick turns the camera.
 - The camera pulls in when a wall is behind it.
+- Dev console: hold/tap Create, gameplay input blocked while open, L1/R1 categories, D-pad adjust,
+  typed commands, teleport, reset, engine errors shown, Circle closes. (Scripts in `tests/`.)

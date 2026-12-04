@@ -1,5 +1,9 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using Godot;
 using Peacekeeper.Core.Controls;
+using Peacekeeper.Core.DevTools;
 using Peacekeeper.Gameplay.Cameras;
 
 namespace Peacekeeper.Gameplay.Characters;
@@ -30,16 +34,29 @@ public partial class PlayerController : Node
 
     private bool _sprintLatched;
 
+    /// <summary>Nodes in this group become teleport targets for the "tp" command.</summary>
+    public const string TeleportGroup = "dev_teleport";
+
     public override void _Ready()
     {
         // Gather intent before bodies run their physics step.
         ProcessPhysicsPriority = -100;
+        RegisterDevCommands();
     }
+
+    public override void _ExitTree() => DevConsole.UnregisterOwner(this);
 
     public override void _PhysicsProcess(double delta)
     {
         if (Pawn is null)
             return;
+
+        if (InputGate.GameplayBlocked)
+        {
+            Pawn.Intent = default;
+            _sprintLatched = false;
+            return;
+        }
 
         Vector2 stick = Input.GetVector(
             InputActions.MoveLeft, InputActions.MoveRight,
@@ -85,5 +102,65 @@ public partial class PlayerController : Node
         forward.Y = 0f;
         right.Y = 0f;
         return right.Normalized() * stick.X + forward.Normalized() * -stick.Y;
+    }
+
+    // ------------------------------------------------------------------ dev console
+
+    private void RegisterDevCommands()
+    {
+        const string cat = "Player";
+
+        DevConsole.Command("tp", "Teleport to a test location, or 'tp x y z'.", cat, args =>
+        {
+            if (Pawn is null) return;
+            if (args.Length >= 3
+                && float.TryParse(args[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float x)
+                && float.TryParse(args[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float y)
+                && float.TryParse(args[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float z))
+            {
+                TeleportTo(new Vector3(x, y, z), Pawn.Rotation.Y);
+                return;
+            }
+            string target = args.Length > 0 ? args[0] : "spawn";
+            var node = GetTree().GetNodesInGroup(TeleportGroup).OfType<Node3D>()
+                .FirstOrDefault(n => n.Name.ToString().Equals(target, System.StringComparison.OrdinalIgnoreCase));
+            if (node is null)
+            {
+                DevConsole.Error($"No teleport named '{target}'. Options: {string.Join(", ", TeleportNames())}");
+                return;
+            }
+            TeleportTo(node.GlobalPosition, node.GlobalRotation.Y);
+            DevConsole.Log($"Teleported to {node.Name}");
+        }, TeleportNames, owner: this);
+
+        DevConsole.Command("player.where", "Print the player's position, speed and gait.", cat, _ =>
+        {
+            if (Pawn is null) return;
+            var p = Pawn.GlobalPosition;
+            DevConsole.Log($"pos ({p.X:0.00}, {p.Y:0.00}, {p.Z:0.00})  yaw {Mathf.RadToDeg(Pawn.Rotation.Y):0}°  speed {Pawn.HorizontalSpeed:0.00} m/s  gait {Pawn.CurrentGait}");
+        }, owner: this);
+
+        DevConsole.Variable("player.gamepad_sprint_toggle", "Gamepad sprint: ON = tap L3 to toggle, OFF = hold L3.", cat, DevVarKind.Bool,
+            () => GamepadSprintMode == SprintMode.Toggle,
+            v => GamepadSprintMode = v.AsBool() ? SprintMode.Toggle : SprintMode.Hold, owner: this);
+
+        DevConsole.Variable("player.move_deadzone", "Left stick deadzone for movement.", cat, DevVarKind.Float,
+            () => MoveDeadzone, v => MoveDeadzone = v.AsSingle(), 0f, 0.5f, 0.01f, owner: this);
+
+        if (Pawn is not null)
+            DevResourceExposer.Expose("player", cat, Pawn.Settings, owner: this);
+    }
+
+    private IReadOnlyList<string> TeleportNames() =>
+        GetTree().GetNodesInGroup(TeleportGroup).Select(n => n.Name.ToString().ToLowerInvariant()).ToList();
+
+    private void TeleportTo(Vector3 position, float yaw)
+    {
+        if (Pawn is null) return;
+        Pawn.GlobalPosition = position;
+        Pawn.Velocity = Vector3.Zero;
+        Pawn.Rotation = new Vector3(0f, yaw, 0f);
+        Pawn.ResetPhysicsInterpolation();
+        Camera?.SnapBehindTarget();
     }
 }

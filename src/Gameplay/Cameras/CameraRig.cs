@@ -1,5 +1,6 @@
 using Godot;
 using Peacekeeper.Core.Controls;
+using Peacekeeper.Core.DevTools;
 using Peacekeeper.Gameplay.Characters;
 
 namespace Peacekeeper.Gameplay.Cameras;
@@ -57,10 +58,29 @@ public partial class CameraRig : Node3D
 
         ApplyRotation();
         _camera.MakeCurrent();
+
+        DevResourceExposer.Expose("camera", "Camera", Settings, owner: this);
+        DevConsole.Command("camera.snap", "Snap the camera behind the character.", "Camera", _ => SnapBehindTarget(), owner: this);
+    }
+
+    public override void _ExitTree() => DevConsole.UnregisterOwner(this);
+
+    /// <summary>Instantly place the camera behind the target (after teleports, cutscenes...).</summary>
+    public void SnapBehindTarget()
+    {
+        if (Target is null)
+            return;
+        _yaw = Target.GlobalRotation.Y;
+        _pitch = Mathf.DegToRad(-12f);
+        GlobalPosition = Target.GlobalPosition + Vector3.Up * Settings.PivotHeight;
+        ApplyRotation();
+        ResetPhysicsInterpolation();
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (InputGate.GameplayBlocked)
+            return;
         if (@event is InputEventMouseMotion motion && Input.MouseMode == Input.MouseModeEnum.Captured)
             _pendingMouse += motion.ScreenRelative;
     }
@@ -86,6 +106,12 @@ public partial class CameraRig : Node3D
         _yaw -= _pendingMouse.X * mouseRad * invX;
         _pitch -= _pendingMouse.Y * mouseRad * invY;
         _pendingMouse = Vector2.Zero;
+
+        if (InputGate.GameplayBlocked)
+        {
+            _pitch = Mathf.Clamp(_pitch, Mathf.DegToRad(s.PitchMin), Mathf.DegToRad(s.PitchMax));
+            return;
+        }
 
         // Stick, with a response curve for fine aim near centre
         Vector2 stick = Input.GetVector(

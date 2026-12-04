@@ -1,13 +1,14 @@
 using System.Text;
 using Godot;
 using Peacekeeper.Core.Controls;
+using Peacekeeper.Core.DevTools;
 using Peacekeeper.Gameplay.Characters;
 
 namespace Peacekeeper.Core.Debug;
 
 /// <summary>
 /// Playtest readout: performance, movement state and active input device.
-/// Toggle with F1 or the Create/Back/View button.
+/// Tap F1 or Create/Back/View to toggle; hold it to open the dev console.
 /// </summary>
 public partial class DebugOverlay : CanvasLayer
 {
@@ -21,13 +22,18 @@ public partial class DebugOverlay : CanvasLayer
     public override void _Ready()
     {
         ProcessMode = ProcessModeEnum.Always;
+        DevConsole.DebugTapped += ToggleVisible;
+        DevConsole.Variable("debug.overlay", "Show the performance / movement panel (tap Create or F1).", "Debug",
+            DevVarKind.Bool, () => Visible, v => Visible = v.AsBool(), owner: this);
     }
 
-    public override void _UnhandledInput(InputEvent @event)
+    public override void _ExitTree()
     {
-        if (@event.IsActionPressed(InputActions.DebugToggle))
-            Visible = !Visible;
+        DevConsole.DebugTapped -= ToggleVisible;
+        DevConsole.UnregisterOwner(this);
     }
+
+    private void ToggleVisible() => Visible = !Visible;
 
     public override void _Process(double delta)
     {
@@ -65,7 +71,7 @@ public partial class DebugOverlay : CanvasLayer
             _sb.Append('\n');
         }
 
-        _sb.Append("\nF1 / Create: toggle this panel   Esc / Options: pause");
+        _sb.Append("\nTap F1/Create: this panel   Hold: dev console   Esc/Options: pause");
         Text.Text = _sb.ToString();
     }
 }

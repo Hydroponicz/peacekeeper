@@ -19,6 +19,8 @@ Fun · Player freedom · Immersion · Optimization · Smart code
   (swappable camera modes, aim from camera/weapon, true first-person body) and enabled later.
 - Driving: weighty handling, realistic damage and deformation.
 - Single player. Code avoids "only one player" assumptions so co-op stays possible.
+- Controller-friendly dev console; **every feature ships with the debug commands it needs**
+  (see [DEV_CONSOLE.md](DEV_CONSOLE.md)).
 
 ## Ideas (not designed yet)
 - Different police roles and ranks.
