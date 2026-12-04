@@ -27,8 +27,23 @@ The game switches between gamepad and keyboard automatically, whichever you touc
 - **Left:** Size references (sedan, doorway, 2-storey building).
 
 ## Things to feel out and report back
-1. **Speeds:** walk 1.7, run 4.6, sprint 7.2 m/s. Too slow, too fast?
+1. **Speeds:** walk 1.7, run 4.0, sprint 7.2 m/s. Too slow, too fast?
 2. **Weight:** how quickly you start and stop. Floaty, snappy, too heavy?
+
+### Round 2 tuning (after "way too floaty, unresponsive, run a bit fast")
+| Measured | Round 1 | Round 2 |
+|---|---|---|
+| Reach run speed | ~0.30 s | 0.12 s |
+| Stop from run | ~0.25 s | 0.10 s (0.17 m) |
+| 180° reversal | ~0.65 s | 0.20 s (brake-and-go pivot) |
+| 90° turn | slow curve | 0.07 s |
+| 2 m drop airtime | ~0.65 s | 0.45 s (2× gravity) |
+| Run speed | 4.6 m/s | 4.0 m/s |
+
+New dials in the console (Player category): `player.direction_change_speed` (how fast you change direction),
+`player.pivot_angle` (how sharp a turn counts as a brake-and-go), plus `player.acceleration`,
+`player.deceleration`, `player.gravity_scale`.
+To compare with the round 1 feel: `player.acceleration 14`, `player.deceleration 18`, `player.direction_change_speed 90`, `player.gravity_scale 1`.
 3. **Turning:** does the character turn too fast or too slowly?
 4. **Camera:** distance, height, over-the-shoulder offset, look speed, stick feel.
 5. **Sprint on L3 toggle:** does this feel right, or do you prefer holding a button (e.g. Cross or R1)?

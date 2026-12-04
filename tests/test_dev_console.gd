@@ -67,8 +67,9 @@ func _initialize() -> void:
 	console.call("SetOpen", true)
 	# navigate down a few rows and nudge right; check that SOME setting changed
 	var before := {}
-	for prop in ["WalkSpeed","RunSpeed","SprintSpeed","WalkStickThreshold","SprintCancelThreshold","Acceleration","SprintAcceleration","Deceleration","AirControl","TurnSpeed","SprintTurnSpeed","GravityScale","MaxSlopeDegrees","FloorSnapLength","MaxStepHeight"]:
-		before[prop] = motor_settings.get(prop)
+	for p in motor_settings.get_property_list():
+		if p["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE and p["type"] in [TYPE_FLOAT, TYPE_INT, TYPE_BOOL]:
+			before[p["name"]] = motor_settings.get(p["name"])
 	for i in 3:
 		await tap(JOY_BUTTON_DPAD_DOWN)
 	print("selected: ", console.get("SelectedEntryName"))

@@ -40,8 +40,8 @@ func _initialize() -> void:
 	pad_axis(JOY_AXIS_LEFT_Y, 0.0); await frames(40)
 	pad_axis(JOY_AXIS_LEFT_Y, -1.0); await frames(120)
 	spd = player.get("HorizontalSpeed")
-	print("after re-push speed=%.2f (expect run 4.6)" % spd)
-	ok = ok and spd < 4.8 and spd > 4.4
+	print("after re-push speed=%.2f (expect run 4.0)" % spd)
+	ok = ok and spd < 4.1 and spd > 3.9
 	pad_axis(JOY_AXIS_LEFT_Y, 0.0)
 
 	# Right stick turns camera

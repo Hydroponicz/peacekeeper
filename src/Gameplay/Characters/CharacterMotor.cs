@@ -110,13 +110,9 @@ public partial class CharacterMotor : CharacterBody3D
         Vector3 horizontal = new(velocity.X, 0f, velocity.Z);
         Vector3 desired = moveDir * targetSpeed;
 
-        float accel = targetSpeed < 0.01f ? s.Deceleration
-            : gait == Gait.Sprint ? s.SprintAcceleration
-            : s.Acceleration;
-        if (!grounded)
-            accel *= s.AirControl;
-
-        horizontal = horizontal.MoveToward(desired, accel * dt);
+        horizontal = grounded
+            ? SteerGrounded(horizontal, moveDir, targetSpeed, gait, dt)
+            : horizontal.MoveToward(desired, s.Acceleration * s.AirControl * dt);
 
         // --- Vertical ---
         float vertical = velocity.Y;
@@ -142,6 +138,42 @@ public partial class CharacterMotor : CharacterBody3D
         Vector3 finalVel = Velocity;
         HorizontalSpeed = new Vector2(finalVel.X, finalVel.Z).Length();
         CurrentGait = IsOnFloor() ? gait : Gait.Airborne;
+    }
+
+    /// <summary>
+    /// Ground movement split into direction and speed so changing direction is crisp:
+    /// the velocity swings toward the stick direction at <see cref="MovementSettings.DirectionChangeSpeed"/>
+    /// while speed ramps separately. Sharp reversals pivot (brake, then go) instead of sliding.
+    /// </summary>
+    private Vector3 SteerGrounded(Vector3 horizontal, Vector3 moveDir, float targetSpeed, Gait gait, float dt)
+    {
+        var s = Settings;
+        float speed = horizontal.Length();
+
+        if (targetSpeed < 0.01f)
+            return horizontal.MoveToward(Vector3.Zero, s.Deceleration * dt);
+
+        Vector3 dir = speed > 0.05f ? horizontal / speed : moveDir;
+        float angle = dir.AngleTo(moveDir);
+
+        if (angle > Mathf.DegToRad(s.PivotAngle))
+        {
+            // Pivot: brake hard toward zero, then start in the new direction.
+            speed = Mathf.MoveToward(speed, 0f, s.Deceleration * dt);
+            if (speed > 0.05f)
+                return dir * speed;
+            dir = moveDir;
+        }
+        else if (angle > 0.0001f)
+        {
+            float maxTurn = Mathf.DegToRad(s.DirectionChangeSpeed) * dt;
+            dir = angle <= maxTurn ? moveDir : dir.Slerp(moveDir, maxTurn / angle).Normalized();
+        }
+
+        float accel = gait == Gait.Sprint ? s.SprintAcceleration : s.Acceleration;
+        float rate = speed < targetSpeed ? accel : s.Deceleration;
+        speed = Mathf.MoveToward(speed, targetSpeed, rate * dt);
+        return dir * speed;
     }
 
     /// <summary>
